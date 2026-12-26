@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="sticker">
+<title>Ôn Thi Tiếng Anh 9 (Unit 1–6) · Chuẩn Đề Thanh Hóa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..700&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  /* Sticker Style Tokens */
+  --background: #fef7ff;
+  --surface-container-low: #ffffff;
+  --surface-container: #f8eef8;
+  --surface-container-high: #f2e8f2;
+  --surface-neutral: #f4f3f6;
+
+  --on-surface: #2e1a28;
+  --on-surface-variant: #604868;
+
+  --outline: #907898;
+  --outline-variant: #dcc8e0;
+
+  --primary: #c2207f;
+  --on-primary: #ffffff;
+  --primary-container: #f9c8e4;
+  --on-primary-container: #2e1a28;
+  --secondary: #7c52aa;
+  --on-secondary: #ffffff;
+  --secondary-container: #ece2f8;
+  --tertiary: #0096cc;
+  --tertiary-container: #dcf3fc;
+
+  --positive: #15803d;
+  --positive-bg: #dcfce7;
+  --warning: #b45309;
+  --warning-bg: #fef3c7;
+  --error: #c53030;
+  --error-bg: #fee2e2;
+  --on-error: #ffffff;
+
+  --data-1: #c2207f;
+  --data-2: #7c52aa;
+  --data-3: #0096cc;
+  --data-4: #d96a00;
+  --data-context: #c8b8d0;
+
+  --font-headline: 'Noto Sans', 'DM Sans', sans-serif;
+  --font-body: 'Noto Sans', 'DM Sans', sans-serif;
+  --font-label: 'Noto Sans', 'DM Sans', sans-serif;
+
+  --rounded: 1rem;
+  --rounded-lg: 1.75rem;
+  --rounded-full: 9999px;
+
+  --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.16);
+  --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.28);
+  --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.16);
+  --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.16);
+
+  --focus: #c2207f;
+
+  --display-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.35rem);
+  --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.18rem);
+  --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+  --label-size: 0.78rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.5rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-lg) var(--space-2xl);
+  display: grid;
+  gap: var(--space-lg);
+}
+.app-shell * { min-width: 0; }
+
+/* Confetti Canvas */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Top Hero Banner */
+.hero-panel {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-lg) var(--space-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  margin-bottom: var(--space-sm);
+}
+.display-title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--display-size);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-sm);
+  color: var(--on-surface);
+}
+.display-title em {
+  font-style: normal;
+  color: var(--primary);
+}
+.hero-sub {
+  margin: 0;
+  color: var(--on-surface-variant);
+  max-width: 58ch;
+}
+
+/* KPI Strip inside hero */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.stat-pill {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.stat-pill.accent-pink { background: var(--primary-container); }
+.stat-pill.accent-grape { background: var(--secondary-container); }
+.stat-pill.accent-sky { background: var(--tertiary-container); }
+.stat-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+.stat-value {
+  font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--on-surface);
+}
+.stat-value.pink { color: var(--primary); }
+.stat-value.grape { color: var(--secondary); }
+
+/* Toolbar & Navigation Pills */
+.nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-container-low);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-grape);
+}
+.nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.tab-btn {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 2px solid transparent;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.tab-btn:hover {
+  transform: scale(1.03);
+  background: var(--surface-container-high);
+}
+.tab-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink);
+}
+.tab-btn.error-tab.active {
+  background: var(--error);
+  color: var(--on-error);
+}
+.badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--rounded-full);
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: var(--surface-container-low);
+  color: var(--primary);
+}
+.tab-btn.active .badge-count {
+  background: var(--on-primary);
+  color: var(--primary);
+}
+.tab-btn.error-tab .badge-count {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.utility-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+/* Buttons */
+.btn {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded-full);
+  border: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.btn:hover:not(:disabled) { transform: scale(1.03); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink);
+}
+.btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  box-shadow: var(--shadow-grape);
+}
+.btn-soft {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.btn-soft:hover:not(:disabled) { background: var(--surface-container-high); }
+.btn-danger {
+  background: var(--error);
+  color: var(--on-error);
+}
+
+/* Cards */
+.card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-lg);
+}
+.card.sky-shadow { box-shadow: var(--shadow-sky); }
+.card.grape-shadow { box-shadow: var(--shadow-grape); }
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.section-title {
+  margin: 0;
+  font-size: var(--headline-size);
+  font-weight: 800;
+  color: var(--on-surface);
+}
+.section-desc {
+  margin: var(--space-xs) 0 0;
+  color: var(--on-surface-variant);
+  font-size: 0.92rem;
+}
+
+/* Progress Bar (Lollipop Pill) */
+.progress-wrap {
+  display: grid;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  border-radius: var(--rounded-full);
+  transition: width var(--dur-short) var(--ease-out);
+}
+.progress-fill.sky { background: var(--tertiary); }
+
+/* Sub-filter pills (for Reading vs Cloze, or Question Jump) */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+.chip {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+}
+.chip:hover { transform: scale(1.03); background: var(--surface-container); }
+.chip.active {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  border-color: var(--secondary);
+}
+
+/* Quiz Workspace Split (Passage + Question, or Question + Question Map) */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.reading-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.passage-box {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  position: sticky;
+  top: var(--space-md);
+}
+.passage-tag {
+  display: inline-block;
+  background: var(--secondary-container);
+  color: var(--secondary);
+  font-size: var(--label-size);
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: var(--rounded-full);
+  margin-bottom: var(--space-sm);
+}
+.passage-title {
+  margin: 0 0 var(--space-sm);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--on-surface);
+}
+.passage-text {
+  margin: 0;
+  color: var(--on-surface);
+  line-height: 1.72;
+  white-space: pre-line;
+}
+.passage-text strong.blank-mark {
+  display: inline-block;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: 0 8px;
+  border-radius: var(--rounded-full);
+  font-weight: 800;
+}
+
+/* Question Card */
+.q-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.q-badge {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: var(--label-size);
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: var(--rounded-full);
+}
+.q-type-tag {
+  background: var(--surface-neutral);
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--rounded-full);
+}
+.q-prompt {
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  margin: 0 0 var(--space-md);
+  color: var(--on-surface);
+  line-height: 1.5;
+}
+.options-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+.option-btn {
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  border: 2px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.option-btn:hover:not(:disabled) {
+  transform: translateX(3px);
+  background: var(--surface-container);
+  border-color: var(--primary);
+}
+.option-key {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.option-btn.correct {
+  background: var(--positive-bg);
+  border-color: var(--positive);
+  color: var(--on-surface);
+}
+.option-btn.correct .option-key {
+  background: var(--positive);
+  color: var(--on-primary);
+}
+.option-btn.wrong {
+  background: var(--error-bg);
+  border-color: var(--error);
+  color: var(--on-surface);
+}
+.option-btn.wrong .option-key {
+  background: var(--error);
+  color: var(--on-error);
+}
+
+/* Fill-in / Rewrite Input Box */
+.text-answer-wrap {
+  display: grid;
+  gap: var(--space-sm);
+}
+.input-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+.pill-input {
+  width: 100%;
+  min-height: 46px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--outline);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.pill-input:focus {
+  border-color: var(--primary);
+  background: var(--surface-container-low);
+}
+
+/* Feedback Banner */
+.feedback-box {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  display: none;
+}
+.feedback-box.show { display: block; animation: popIn var(--dur-short) var(--ease-bounce); }
+.feedback-box.is-correct {
+  background: var(--positive-bg);
+  border-left: 5px solid var(--positive);
+}
+.feedback-box.is-wrong {
+  background: var(--error-bg);
+  border-left: 5px solid var(--error);
+}
+.feedback-title {
+  font-weight: 800;
+  margin: 0 0 var(--space-xs);
+  font-size: 1rem;
+}
+.feedback-text {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--on-surface);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.q-nav-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+/* Question Palette Grid */
+.q-map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 6px;
+}
+.q-dot {
+  min-height: 40px;
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.q-dot.current {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-pink);
+  transform: scale(1.06);
+}
+.q-dot.done-ok {
+  background: var(--positive-bg);
+  border-color: var(--positive);
+  color: var(--positive);
+}
+.q-dot.done-err {
+  background: var(--error-bg);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+/* Summary Report Card */
+.summary-banner {
+  background: var(--surface-container);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-sm);
+}
+.summary-cell {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  text-align: center;
+}
+.summary-cell .val {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.summary-cell .lbl {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+
+/* Error Dashboard */
+.error-list {
+  display: grid;
+  gap: var(--space-md);
+}
+.error-item {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-lg);
+  border-left: 6px solid var(--error);
+  display: grid;
+  gap: var(--space-sm);
+}
+.error-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.answer-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-sm);
+}
+.ans-box {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.92rem;
+}
+.ans-box.yours { background: var(--error-bg); }
+.ans-box.right { background: var(--positive-bg); }
+.explain-box {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.92rem;
+}
+
+/* Vocab Bank Lookup */
+.vocab-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: end;
+  margin-bottom: var(--space-md);
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.vocab-card {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vocab-word {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+.vocab-ipa {
+  font-size: 0.85rem;
+  color: var(--secondary);
+  font-weight: 600;
+}
+.vocab-meaning {
+  font-size: 0.92rem;
+  color: var(--on-surface);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+  background: var(--surface-container);
+  border-radius: var(--rounded-lg);
+}
+
+.hidden { display: none !important; }
+
+.footer-note {
+  text-align: center;
+  color: var(--on-surface-variant);
+  font-size: 0.85rem;
+  padding-top: var(--space-md);
+}
+
+@media (max-width: 900px) {
+  .hero-panel { grid-template-columns: 1fr; }
+  .workspace-grid, .reading-layout { grid-template-columns: 1fr; }
+  .passage-box { position: static; }
+}
+@media (max-width: 640px) {
+  .app-shell { padding: var(--space-sm) var(--space-sm) var(--space-xl); gap: var(--space-md); }
+  .hero-panel { padding: var(--space-md); }
+  .card { padding: var(--space-md); }
+  .vocab-controls { grid-template-columns: 1fr; }
+  .nav-bar { padding: var(--space-sm); }
+  .tab-btn { flex: 1 1 auto; justify-content: center; font-size: 0.84rem; padding: 8px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+<main class="app-shell">
+  <!-- Hero Header -->
+  <header class="hero-panel">
+    <div>
+      <span class="kicker">Tiếng Anh 9 · Global Success (Unit 1–6) · Chuẩn 36 Đề Thanh Hóa</span>
+      <h1 class="display-title">Luyện Thi Vào 10 <em>Tiếng Anh 9</em></h1>
+      <p class="hero-sub">
+        Hệ thống 250+ câu hỏi trắc nghiệm &amp; tự luận bám sát cấu trúc đề Sở GD&amp;ĐT Thanh Hóa (mục tiêu 6.0–7.0+ điểm): Đọc hiểu 50 câu, Đục lỗ Unit 1–6, Từ vựng Jupi, Ngữ âm &amp; Trọng âm, Ngữ pháp 5 thì và Thống kê lỗi sai tự động.
+      </p>
+    </div>
+    <div class="hero-stats" aria-label="Tiến độ học tập">
+      <div class="stat-pill accent-pink">
+        <span class="stat-label">Đã hoàn thành</span>
+        <span class="stat-value pink" id="kpi-done">0 / 280</span>
+      </div>
+      <div class="stat-pill accent-sky">
+        <span class="stat-label">Tỉ lệ chính xác</span>
+        <span class="stat-value" id="kpi-acc">0%</span>
+      </div>
+      <div class="stat-pill accent-grape">
+        <span class="stat-label">Điểm ước tính (10)</span>
+        <span class="stat-value grape" id="kpi-score">0.0</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Lỗi cần ôn lại</span>
+        <span class="stat-value" id="kpi-errors">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs & Utilities -->
+  <nav class="nav-bar" aria-label="Chuyên đề ôn tập">
+    <div class="nav-tabs" role="tablist">
+      <button class="tab-btn active" id="tab-reading" onclick="switchSection('reading')">📖 Đọc hiểu &amp; Đục lỗ <span class="badge-count" id="cnt-reading">80</span></button>
+      <button class="tab-btn" id="tab-vocab" onclick="switchSection('vocab')">🧩 Từ vựng Unit 1–6 <span class="badge-count" id="cnt-vocab">50</span></button>
+      <button class="tab-btn" id="tab-phonetics" onclick="switchSection('phonetics')">🔊 Ngữ âm &amp; Trọng âm <span class="badge-count" id="cnt-phonetics">50</span></button>
+      <button class="tab-btn" id="tab-grammar" onclick="switchSection('grammar')">⚡ Ngữ pháp &amp; 5 thì <span class="badge-count" id="cnt-grammar">50</span></button>
+      <button class="tab-btn" id="tab-writing" onclick="switchSection('writing')">✍️ Chia thì &amp; Viết lại <span class="badge-count" id="cnt-writing">50</span></button>
+      <button class="tab-btn error-tab" id="tab-errors" onclick="switchSection('errors')">🎯 Thống kê lỗi sai <span class="badge-count" id="cnt-errors">0</span></button>
+      <button class="tab-btn" id="tab-bank" onclick="switchSection('bank')">📚 Kho 420 Từ Jupi</button>
+    </div>
+    <div class="utility-actions">
+      <button class="btn btn-soft" id="sound-toggle" onclick="toggleSound()" aria-pressed="true">🔊 Âm thanh: Bật</button>
+      <button class="btn btn-soft" id="reset-all-btn" onclick="resetAllProgress(this)">🔄 Làm lại tất cả</button>
+    </div>
+  </nav>
+
+  <!-- Practice Workspace (for Reading, Vocab, Phonetics, Grammar, Writing, and Error Retry) -->
+  <section id="practice-view">
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="section-title">Chuyên đề Đọc hiểu &amp; Đục lỗ</h2>
+          <p class="section-desc" id="section-desc">50 câu Đọc hiểu chuẩn 4 dạng đề Thanh Hóa + 30 câu Đục lỗ chủ đề Unit 1–6.</p>
+        </div>
+        <div class="filter-row" id="subfilter-row"></div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-label">Tiến độ chuyên đề: 0/0 câu</span>
+          <span id="streak-label">Chuỗi đúng: 0 🔥</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="quiz-container"></div>
+
+      <div id="summary-container" class="hidden"></div>
+    </div>
+  </section>
+
+  <!-- Error Analysis Dashboard -->
+  <section id="errors-view" class="hidden">
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Thống kê lỗi sai &amp; Mẹo ghi nhớ</h2>
+          <p class="section-desc">Hệ thống tự động lưu lại các câu bạn trả lời sai kèm đáp án chuẩn, lý do sai và quy tắc ngữ pháp để ôn tập dứt điểm.</p>
+        </div>
+        <div class="utility-actions">
+          <button class="btn btn-primary" id="retry-errors-btn" onclick="startRetryErrors()">🚀 Luyện tập lại các câu sai</button>
+          <button class="btn btn-soft" id="clear-errors-btn" onclick="clearAllErrors(this)">🧹 Xóa danh sách sai</button>
+        </div>
+      </div>
+
+      <div class="filter-row" id="error-filter-row">
+        <button class="chip active" onclick="filterErrors('all', this)">Tất cả</button>
+        <button class="chip" onclick="filterErrors('reading', this)">Đọc hiểu &amp; Đục lỗ</button>
+        <button class="chip" onclick="filterErrors('vocab', this)">Từ vựng</button>
+        <button class="chip" onclick="filterErrors('phonetics', this)">Ngữ âm</button>
+        <button class="chip" onclick="filterErrors('grammar', this)">Ngữ pháp</button>
+        <button class="chip" onclick="filterErrors('writing', this)">Chia thì &amp; Viết lại</button>
+      </div>
+
+      <div id="error-list" class="error-list"></div>
+    </div>
+  </section>
+
+  <!-- Vocab Reference Bank (Unit 1 - Unit 6) -->
+  <section id="bank-view" class="hidden">
+    <div class="card grape-shadow">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Kho Từ vựng Trọng tâm Unit 1–6 (420 từ cốt lõi)</h2>
+          <p class="section-desc">Tổng hợp từ vựng, phiên âm IPA và nghĩa tiếng Việt bám sát sách Global Success 9 &amp; tài liệu ôn thi Thanh Hóa.</p>
+        </div>
+      </div>
+      <div class="vocab-controls">
+        <div>
+          <label class="input-label" for="vocab-search">Tìm kiếm từ tiếng Anh hoặc nghĩa tiếng Việt</label>
+          <input class="pill-input" id="vocab-search" type="text" placeholder="Ví dụ: artisan, preserve, bustling..." oninput="renderVocabBank()">
+        </div>
+        <div>
+          <label class="input-label" for="vocab-unit-select">Lọc theo Unit</label>
+          <select class="pill-input" id="vocab-unit-select" onchange="renderVocabBank()">
+            <option value="all">Tất cả Unit 1 – Unit 6</option>
+            <option value="1">Unit 1: Local community</option>
+            <option value="2">Unit 2: City life</option>
+            <option value="3">Unit 3: Healthy living for teens</option>
+            <option value="4">Unit 4: Remembering the past</option>
+            <option value="5">Unit 5: Our experiences</option>
+            <option value="6">Unit 6: Vietnamese lifestyle</option>
+          </select>
+        </div>
+      </div>
+      <div id="vocab-bank-grid" class="vocab-grid"></div>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    Nội dung được biên soạn bám sát cấu trúc đề thi vào 10 Sở GD&amp;ĐT Thanh Hóa (2025–2026) và bộ sách Tiếng Anh 9 Global Success (Unit 1–6).
+  </footer>
+</main>
+
+<api-shim></api-shim>
+
+<script>
+// ==================== AUDIO & CONFETTI GAMIFICATION ====================
+let soundEnabled = true;
+let audioCtx = null;
+
+function playSound(isCorrect) {
+  if (!soundEnabled) return;
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    if (!audioCtx) audioCtx = new AudioContextClass();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    if (isCorrect) {
+      // Bright chime + cheerful chord
+      const freqs = [523.25, 659.25, 783.99, 1046.5];
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, now + idx * 0.055);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.055);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.055 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.28);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.055);
+        osc.stop(now + idx * 0.055 + 0.3);
+      });
+    } else {
+      // Soft gentle low buzz
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(160, now + 0.22);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    }
+  } catch (e) {}
+}
+
+let confettiParticles = [];
+let confettiAnimId = null;
+
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const rootStyles = getComputedStyle(document.documentElement);
+  const colors = [
+    rootStyles.getPropertyValue('--primary').trim(),
+    rootStyles.getPropertyValue('--secondary').trim(),
+    rootStyles.getPropertyValue('--tertiary').trim(),
+    rootStyles.getPropertyValue('--data-4').trim(),
+    rootStyles.getPropertyValue('--positive').trim()
+  ];
+  for (let i = 0; i < 42; i++) {
+    confettiParticles.push({
+      x: canvas.width * (0.25 + Math.random() * 0.5),
+      y: canvas.height * 0.35,
+      vx: (Math.random() - 0.5) * 11,
+      vy: -Math.random() * 9 - 3,
+      size: 6 + Math.random() * 6,
+      color: colors[i % colors.length],
+      life: 1
+    });
+  }
+  if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confettiParticles = confettiParticles.filter(p => p.life > 0.02);
+    for (const p of confettiParticles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.32;
+      p.life *= 0.96;
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size / 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (confettiParticles.length > 0) {
+      confettiAnimId = requestAnimationFrame(tick);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+  confettiAnimId = requestAnimationFrame(tick);
+}
+
+const PRAISE_LIST = [
+  `Giỏi lắm! Con nắm rất chắc kiến thức rồi đó!`,
+  `Chính xác! Phong độ 7.0+ Thanh Hóa đây rồi!`,
+  `Con thật tuyệt vời! Tiếp tục phát huy nhé!`,
+  `Xuất sắc! Một điểm cộng lớn cho phần thi này!`,
+  `Quá đỉnh! Tư duy làm bài cực kỳ chuẩn xác!`
+];
+
+// ==================== PASSAGES & 80 READING + CLOZE QUESTIONS ====================
+const PASSAGES = {
+  r1: {
+    kind: `reading`,
+    unit: `Đọc hiểu 1 · Công nghệ & Đời sống`,
+    title: `Robots in Modern Life`,
+    text: `Today, robots play an important role in many aspects of our daily lives. In factories, industrial robots are designed to perform specific programs and dangerous tasks quickly and accurately, helping protect workers from hazardous environments. They never get tired and can work nonstop for 24 hours.
+In medicine, robotic arms assist doctors during complex surgeries and even deliver medication to patients along hospital corridors. Police forces also use specialized robots to detect dangerous devices or identify the locations of criminals in risky areas.
+At home and school, smart robots can clean floors, teach children basic coding, and act as friendly interactive toys. However, experts agree that while robots support education by helping students practice skills, human teachers will never be replaced because robots lack genuine empathy and deep understanding of learners' emotions.`
+  },
+  r2: {
+    kind: `reading`,
+    unit: `Đọc hiểu 2 · Unit 2: City life`,
+    title: `Masdar City – A Model Green City`,
+    text: `As more and more people concentrate in cities, urban planners are looking for ways to transform cities into better living spaces, which can be done by improving existing infrastructure while creating more public spaces that are both beautiful and green. This is difficult in older cities built in a haphazard fashion.
+One city created with sustainability as its main goal is Masdar City in the United Arab Emirates. It aims to become a model for other cities to follow. It relies strictly on renewable sources such as solar energy to provide all of its electricity needs. In addition, it is designed as a zero-waste city where everything used can be recycled. Whether it will fully accomplish its goal remains to be seen, yet it serves as a vital laboratory for eco-friendly urban living.`
+  },
+  r3: {
+    kind: `reading`,
+    unit: `Đọc hiểu 3 · Unit 3: Healthy living`,
+    title: `Sleep and Teenage Health`,
+    text: `Today we hear more and more about the importance of getting enough sleep for teenagers. Sleep gives both the body and the brain time to repair themselves and store new memories learned at school. Unfortunately, the natural body clock of teens keeps them awake later at night and makes them want to sleep longer in the morning.
+According to health counsellors, teens need 8 to 10 hours of sleep every night to reduce anxiety levels and avoid emotional decisions. When they stay up too late looking at bright phone screens, they often feel exhausted and lose concentration the next day. Simple habits such as keeping the bedroom cool, using a desk rather than a bed for homework, and limiting sugary drinks before bedtime can noticeably improve sleep quality.`
+  },
+  r4: {
+    kind: `reading`,
+    unit: `Đọc hiểu 4 · Unit 1 & 4: Di sản & Nghề nghiệp`,
+    title: `Healthy Jobs and Stressful Jobs`,
+    text: `Florists, personal trainers, professors, and nutritionists all have relatively healthy jobs according to recent research. A florist, for instance, arranges flowers and plants for customers, which is calm and creative work. A personal trainer stays fit because he or she trains other people to lose weight and build healthy routines.
+In contrast, some jobs are considered unhealthy because they cause heavy stress and worry. A taxi driver spends hours stuck in traffic jams and sometimes deals with difficult passengers. A firefighter faces dangerous flames and saves people from burning buildings. Most people seek a job that is interesting, well-paid, and low-stress, yet relaxing jobs rarely offer high salaries, whereas high-paying executive roles often leave little time to enjoy life.`
+  },
+  r5: {
+    kind: `reading`,
+    unit: `Đọc hiểu 5 · Kỹ năng học Tiếng Anh`,
+    title: `Effective Ways to Build Vocabulary`,
+    text: `Reading extensively is one of the best ways to build English vocabulary naturally. When you meet a new word in a story, try to guess its meaning from the context before reaching for a translator. Another effective way is watching movies in English, which also trains your ear and improves pronunciation.
+Try to get involved with the language as much as possible. Keep a small vocabulary notebook and write down five to ten new words each day. Keep in mind that you must revise them regularly so you do not forget them. In everyday communication, vocabulary matters tremendously: even if your grammar is imperfect, knowing the right words helps people understand your message.`
+  },
+  r6: {
+    kind: `reading`,
+    unit: `Đọc hiểu 6 · Unit 5: Our experiences`,
+    title: `Language Exchange Experiences`,
+    text: `Going on a language exchange program abroad is an unforgettable experience for teenagers. Students stay with a local host family, attend classes at a nearby school, and practice speaking the foreign language every day. Living with a host family helps them understand local customs far better than staying in a hotel.
+However, students may be unprepared for household rules, such as helping with chores or returning home earlier in the evening than they usually do. They might not have as much independence as they are used to at home. Despite these small cultural surprises, exchange students generally enjoy themselves and form lasting international friendships.`
+  },
+  r7: {
+    kind: `reading`,
+    unit: `Đọc hiểu 7 · Du lịch & Môi trường`,
+    title: `Mediterranean Tourism Pressures`,
+    text: `Northern Europeans often spend long winter months in darkness and rain, so every summer more than 25 million tourists travel south to Mediterranean beaches in search of sunshine. Italy's hotels are booked solid, millions camp along French coasts, and Spain welcomes around 37 million visitors each year.
+While tourism brings huge revenue to local economies, there are clear signs that the region is receiving more visitors than it can handle. The Mediterranean is already one of the most polluted seas on Earth. Rising crowds create water shortages, piles of plastic rubbish, and severe damage to coastal wildlife, forcing authorities to promote greener travel habits.`
+  },
+  r8: {
+    kind: `reading`,
+    unit: `Đọc hiểu 8 · Âm nhạc & Văn hóa`,
+    title: `The Beatles and Rock Music`,
+    text: `By the early 1960s, classic rock 'n' roll had begun to sound repetitive and old-fashioned. At that moment, a young band from Liverpool, England, captured worldwide attention: The Beatles. They initially sang American-style songs, but they quickly developed their own original style with richer melodies and thoughtful lyrics.
+They also introduced unusual instruments into pop music, such as the Indian sitar, inspiring countless musicians across the globe. By the early 1970s, rock 'n' roll had evolved into modern rock music, with new electronic instruments replacing simple amplified guitars.`
+  },
+  r9: {
+    kind: `reading`,
+    unit: `Đọc hiểu 9 · Unit 4: Remembering the past`,
+    title: `Lam Kinh Historic Site in Thanh Hoa`,
+    text: `Lam Kinh is located in Tho Xuan District, about 50 kilometers west of Thanh Hoa City. This national historic site is closely associated with Le Loi, the national hero who led the Lam Son uprising and became the first king of the Later Le Dynasty.
+The ancient citadel lies peacefully among green hills, ancient trees, and fresh air. Every year on the 22nd day of the eighth lunar month, visitors come to Lam Kinh not only to admire the historic architecture and listen to legends of the heroic past, but also to join traditional folk games and cultural performances preserved across generations.`
+  },
+  r10: {
+    kind: `reading`,
+    unit: `Đọc hiểu 10 · Unit 1 & 6: Làng nghề & Truyền thống`,
+    title: `Preserving Bat Trang Pottery Village`,
+    text: `Bat Trang, situated on the bank of the Red River near Hanoi, is one of Vietnam's most famous traditional craft villages with a history spanning centuries. Skilled artisans pass down secret techniques for shaping and glazing ceramic products from generation to generation.
+Today, besides producing bowls, vases, and tea sets for domestic and export markets, Bat Trang has become a lively tourist attraction. Visitors can walk around narrow brick alleys, watch craftspeople at work, and even try making their own clay souvenirs. Local authorities are working hard to replace coal kilns with cleaner gas kilns to reduce air pollution while keeping the craft alive.`
+  },
+  c1: {
+    kind: `cloze`,
+    unit: `Đục lỗ 1 · Unit 1: Local community`,
+    title: `Làng nghề & Cộng đồng địa phương`,
+    text: `Bat Trang is a famous traditional craft village in Vietnam. Skilled <strong class="blank-mark">(1) ___</strong> spend hours shaping clay into beautiful pottery products by hand. These techniques have been <strong class="blank-mark">(2) ___</strong> down from older generations to younger ones. Besides ceramic workshops, the village is a popular tourist <strong class="blank-mark">(3) ___</strong> where visitors can make their own souvenirs. Local community <strong class="blank-mark">(4) ___</strong> also work together to keep the streets clean and protect the <strong class="blank-mark">(5) ___</strong> from kiln smoke.`
+  },
+  c2: {
+    kind: `cloze`,
+    unit: `Đục lỗ 2 · Unit 2: City life`,
+    title: `Cuộc sống đô thị hiện đại`,
+    text: `Living in a bustling city offers great convenience, <strong class="blank-mark">(6) ___</strong> it also brings many drawbacks. During rush hour, streets become heavily <strong class="blank-mark">(7) ___</strong> with cars and motorbikes, causing serious air pollution from vehicle exhaust. The <strong class="blank-mark">(8) ___</strong> crowded a city is, the more expensive housing becomes. To make urban areas more <strong class="blank-mark">(9) ___</strong>, city planners are building metro systems and planting more green parks so residents can get <strong class="blank-mark">(10) ___</strong> safely and comfortably.`
+  },
+  c3: {
+    kind: `cloze`,
+    unit: `Đục lỗ 3 · Unit 3: Healthy living for teens`,
+    title: `Lối sống lành mạnh cho học sinh lớp 9`,
+    text: `Grade 9 students often feel <strong class="blank-mark">(11) ___</strong> out because of the upcoming high school entrance exam. To maintain good physical and <strong class="blank-mark">(12) ___</strong> health, teens should follow a well-balanced daily routine. First, create a study schedule and give <strong class="blank-mark">(13) ___</strong> to important tasks before deadlines. Second, <strong class="blank-mark">(14) ___</strong> down on sugary snacks and fast food, and exercise regularly. Finally, <strong class="blank-mark">(15) ___</strong> you get enough sleep every night, you will feel much more optimistic and focused.`
+  },
+  c4: {
+    kind: `cloze`,
+    unit: `Đục lỗ 4 · Unit 4: Remembering the past`,
+    title: `Di sản văn hóa & Ký ức xưa`,
+    text: `Preserving historical monuments helps young people understand the <strong class="blank-mark">(16) ___</strong> of our ancestors. Last weekend, our class visited Tam Coc in Ninh Binh <strong class="blank-mark">(17) ___</strong>, often called "Ha Long Bay on land". Local boat rowers took us through peaceful rivers and ancient caves <strong class="blank-mark">(18) ___</strong> as Hang Ca and Hang Hai. In the past, villagers lived in simple houses and gathered at the <strong class="blank-mark">(19) ___</strong> house during festivals. Many elders wish young generations <strong class="blank-mark">(20) ___</strong> continue to respect and preserve these precious customs.`
+  },
+  c5: {
+    kind: `cloze`,
+    unit: `Đục lỗ 5 · Unit 5: Our experiences`,
+    title: `Những trải nghiệm tuổi học trò`,
+    text: `Last summer, I had an <strong class="blank-mark">(21) ___</strong> eco-tour in Cuc Phuong National Park with my classmates. We <strong class="blank-mark">(22) ___</strong> visited a primate rescue center and walked under giant ancient trees. While we <strong class="blank-mark">(23) ___</strong> along the forest trail, a tour guide taught us how to identify rare plants. We also put up tents, sang songs around a campfire, and <strong class="blank-mark">(24) ___</strong> lots of photos together. It was the most <strong class="blank-mark">(25) ___</strong> trip I have ever joined in my secondary school years.`
+  },
+  c6: {
+    kind: `cloze`,
+    unit: `Đục lỗ 6 · Unit 6: Vietnamese lifestyle`,
+    title: `Nếp sống Việt Nam xưa và nay`,
+    text: `Vietnamese lifestyle has changed remarkably over the past few decades. In the past, most families were extended families <strong class="blank-mark">(26) ___</strong> several generations lived together under one roof. Children spent their free time playing <strong class="blank-mark">(27) ___</strong> games like hide-and-seek or flying kites in open fields. Nowadays, nuclear families are much more common, and people rely <strong class="blank-mark">(28) ___</strong> digital technology for work and study. <strong class="blank-mark">(29) ___</strong> modern life gives teens more freedom and opportunities, traditional values such as respecting elders remain <strong class="blank-mark">(30) ___</strong> rooted in Vietnamese culture.`
+  }
+};
+
+// Build 50 Reading Comprehension questions (5 per passage r1..r10) + 30 Cloze questions (5 per cloze c1..c6)
+const READING_QUESTIONS = [
+  // r1 (1-5)
+  { id:`rd1`, pid:`r1`, qtype:`Main idea`, q:`What is the passage mainly about?`, opts:[`The use of robots in many aspects of life`,`The manufacturing industry of robots`,`Programs needed to operate robots`,`Only robotic toys for young children`], ans:0, exp:`Đoạn văn nói về vai trò của robot trong nhà máy, y tế, an ninh, gia đình và trường học -> Ý chính: The use of robots in many aspects of life.` },
+  { id:`rd2`, pid:`r1`, qtype:`Detail`, q:`According to paragraph 1, industrial robots are designed to _______.`, opts:[`protect their environments from factories`,`perform specific programs and dangerous tasks`,`drive cars on crowded streets`,`replace all factory managers`], ans:1, exp:`Đoạn 1 nêu rõ: "industrial robots are designed to perform specific programs and dangerous tasks quickly and accurately".` },
+  { id:`rd3`, pid:`r1`, qtype:`Reference`, q:`The word "They" in paragraph 1 refers to _______.`, opts:[`workers`,`environments`,`industrial robots`,`programs`], ans:2, exp:`Câu trước nhắc đến "industrial robots", câu sau viết "They never get tired" -> They quy chiếu về industrial robots.` },
+  { id:`rd4`, pid:`r1`, qtype:`Vocabulary`, q:`The word "hazardous" in paragraph 1 is closest in meaning to _______.`, opts:[`safe`,`dangerous`,`peaceful`,`modern`], ans:1, exp:`"hazardous environments" (môi trường độc hại/nguy hiểm) đồng nghĩa với "dangerous".` },
+  { id:`rd5`, pid:`r1`, qtype:`Not True`, q:`Which of the following is NOT true according to the passage?`, opts:[`Medication can be delivered to patients with the help of robots.`,`Robots help police detect dangerous devices.`,`Children can play with interactive robotic toys.`,`Human teachers will be made redundant because of robotic teachers.`], ans:3, exp:`Đoạn cuối khẳng định: "human teachers will never be replaced" -> phương án nói giáo viên con người sẽ bị thừa (redundant) là SAI.` },
+  // r2 (6-10)
+  { id:`rd6`, pid:`r2`, qtype:`Main idea`, q:`What is the best title for the passage?`, opts:[`Problems of old unplanned cities`,`Masdar City – A green urban model`,`How to build cheap apartments`,`Solar energy in European cities`], ans:1, exp:`Bài đọc tập trung giới thiệu Masdar City như một hình mẫu thành phố xanh bền vững.` },
+  { id:`rd7`, pid:`r2`, qtype:`Detail`, q:`According to the passage, how does Masdar City get all of its electricity?`, opts:[`From coal and gas plants`,`Strictly from renewable sources like solar energy`,`From neighboring old cities`,`From hydroelectric dams`], ans:1, exp:`Đoạn 2: "It relies strictly on renewable sources such as solar energy to provide all of its electricity needs."` },
+  { id:`rd8`, pid:`r2`, qtype:`Reference`, q:`The word "It" in paragraph 2 ("It aims to become...") refers to _______.`, opts:[`solar energy`,`a zero-waste goal`,`Masdar City`,`the United Arab Emirates`], ans:2, exp:`Câu trước giới thiệu "Masdar City", câu sau "It aims to become a model..." -> It chỉ Masdar City.` },
+  { id:`rd9`, pid:`r2`, qtype:`Vocabulary`, q:`The word "accomplish" in paragraph 2 is closest in meaning to _______.`, opts:[`achieve`,`abandon`,`delay`,`ignore`], ans:0, exp:`"accomplish its goal" = đạt được/hoàn thành mục tiêu -> đồng nghĩa với "achieve".` },
+  { id:`rd10`, pid:`r2`, qtype:`Detail`, q:`Why is transforming older cities into green spaces difficult?`, opts:[`Because residents dislike parks`,`Because they were built in a haphazard fashion`,`Because solar panels are illegal there`,`Because there are too few people`], ans:1, exp:`Đoạn 1: "This is difficult in older cities built in a haphazard fashion" (xây dựng thiếu quy hoạch).` },
+  // r3 (11-15)
+  { id:`rd11`, pid:`r3`, qtype:`Main idea`, q:`What does the passage mainly discuss?`, opts:[`Why teens love sugary drinks`,`The importance of sleep and tips for teens`,`How to choose a comfortable bed`,`School exam schedules for teenagers`], ans:1, exp:`Bài đọc trình bày tầm quan trọng của giấc ngủ và các mẹo giúp thanh thiếu niên ngủ ngon hơn.` },
+  { id:`rd12`, pid:`r3`, qtype:`Detail`, q:`How many hours of sleep do teens need each night according to health counsellors?`, opts:[`5 to 6 hours`,`6 to 7 hours`,`8 to 10 hours`,`11 to 12 hours`], ans:2, exp:`Đoạn 2: "teens need 8 to 10 hours of sleep every night".` },
+  { id:`rd13`, pid:`r3`, qtype:`Reference`, q:`The word "they" in paragraph 2 ("When they stay up too late...") refers to _______.`, opts:[`counsellors`,`teens`,`phone screens`,`emotions`], ans:1, exp:`Chủ ngữ câu trước là "teens", nên "they" thay thế cho "teens".` },
+  { id:`rd14`, pid:`r3`, qtype:`Vocabulary`, q:`The word "exhausted" in paragraph 2 is closest in meaning to _______.`, opts:[`extremely tired`,`very cheerful`,`well prepared`,`physically active`], ans:0, exp:`"exhausted" = kiệt sức, cực kỳ mệt mỏi -> đồng nghĩa với "extremely tired".` },
+  { id:`rd15`, pid:`r3`, qtype:`Not True`, q:`Which tip is NOT recommended for better sleep in the passage?`, opts:[`Keeping the bedroom cool`,`Doing homework on your bed`,`Using a desk for studying`,`Limiting sugary drinks before bedtime`], ans:1, exp:`Đoạn 2 khuyên: "using a desk rather than a bed for homework" (dùng bàn học chứ KHÔNG phải trên giường).` },
+  // r4 (16-20)
+  { id:`rd16`, pid:`r4`, qtype:`Main idea`, q:`What is the passage mainly about?`, opts:[`Ways to become a rich executive`,`Healthy versus stressful occupations`,`Traffic jams in big cities`,`How to train for a marathon`], ans:1, exp:`Bài đọc so sánh những công việc lành mạnh ít căng thẳng (florist, trainer) với công việc nhiều áp lực (taxi driver, firefighter).` },
+  { id:`rd17`, pid:`r4`, qtype:`Vocabulary`, q:`The word "trains" in paragraph 1 is closest in meaning to _______.`, opts:[`shares`,`copies`,`teaches`,`follows`], ans:2, exp:`Trong ngữ cảnh "trains other people to lose weight", "train" nghĩa là huấn luyện, hướng dẫn -> "teaches".` },
+  { id:`rd18`, pid:`r4`, qtype:`Detail`, q:`Why is a taxi driver's job considered unhealthy?`, opts:[`They work only at night`,`They face traffic jams and difficult passengers`,`They must lift heavy flowers`,`They do not earn any salary`], ans:1, exp:`Đoạn 2: "A taxi driver spends hours stuck in traffic jams and sometimes deals with difficult passengers."` },
+  { id:`rd19`, pid:`r4`, qtype:`Reference`, q:`The word "they" in paragraph 2 ("because they cause heavy stress") refers to _______.`, opts:[`unhealthy jobs`,`personal trainers`,`passengers`,`buildings`], ans:0, exp:`"some jobs are 'unhealthy'. They cause a lot of stress" -> They quy chiếu về "some unhealthy jobs".` },
+  { id:`rd20`, pid:`r4`, qtype:`Detail`, q:`According to the passage, what is true about relaxing jobs?`, opts:[`They always offer the highest salaries.`,`They usually do not pay very well.`,`They require fighting dangerous fires.`,`Nobody wants to do them.`], ans:1, exp:`Đoạn cuối: "relaxing jobs rarely offer high salaries".` },
+  // r5 (21-25)
+  { id:`rd21`, pid:`r5`, qtype:`Main idea`, q:`What is the passage mainly about?`, opts:[`Effective ways to improve English vocabulary`,`Difficulties of memorizing grammar rules`,`How to write a movie review`,`Choosing an expensive dictionary`], ans:0, exp:`Cả bài đưa ra các phương pháp hiệu quả để trau dồi từ vựng tiếng Anh (đọc sách, xem phim, ghi sổ tay).` },
+  { id:`rd22`, pid:`r5`, qtype:`Detail`, q:`According to the writer, English learners should _______.`, opts:[`translate every unknown word immediately`,`write down five to ten new words each day`,`avoid watching English movies`,`focus only on complex grammar`], ans:1, exp:`Đoạn 2: "Keep a small vocabulary notebook and write down five to ten new words each day."` },
+  { id:`rd23`, pid:`r5`, qtype:`Vocabulary`, q:`The word "involved" in paragraph 2 is closest in meaning to _______.`, opts:[`engaged`,`bored`,`isolated`,`relaxed`], ans:0, exp:`"get involved with the language" = hòa mình, tham gia tích cực vào ngôn ngữ -> "engaged".` },
+  { id:`rd24`, pid:`r5`, qtype:`Reference`, q:`What does the word "them" in paragraph 2 ("revise them regularly") refer to?`, opts:[`movies`,`new words`,`notebooks`,`people`], ans:1, exp:`Câu trước nói về "five to ten new words", nên "revise them" là ôn lại các từ mới (new words).` },
+  { id:`rd25`, pid:`r5`, qtype:`Not True`, q:`Which of the following is NOT true according to the passage?`, opts:[`Guessing meaning from context is useful when reading.`,`Watching movies helps improve pronunciation.`,`Learners must revise new words regularly.`,`We should always use a translator for every single unknown word.`], ans:3, exp:`Tác giả khuyên nên đoán nghĩa từ ngữ cảnh TRƯỚC khi dùng công cụ dịch ("try to guess... before reaching for a translator").` },
+  // r6 (26-30)
+  { id:`rd26`, pid:`r6`, qtype:`Main idea`, q:`What is the passage mainly about?`, opts:[`How to book cheap hotels abroad`,`Teenagers' experiences on a language exchange`,`Cooking traditional dishes at home`,`Problems of local public schools`], ans:1, exp:`Đoạn văn nói về trải nghiệm sống cùng gia đình bản xứ trong chương trình trao đổi ngôn ngữ của học sinh.` },
+  { id:`rd27`, pid:`r6`, qtype:`Detail`, q:`Why is staying with a host family better than staying in a hotel?`, opts:[`It helps students understand local customs better.`,`It gives students unlimited independence.`,`Students never have to do any housework.`,`Hotels do not allow teenagers.`], ans:0, exp:`Đoạn 1: "Living with a host family helps them understand local customs far better than staying in a hotel."` },
+  { id:`rd28`, pid:`r6`, qtype:`Vocabulary`, q:`The word "unprepared" in paragraph 2 is closest in meaning to _______.`, opts:[`not ready`,`very excited`,`well trained`,`always polite`], ans:0, exp:`"unprepared for" = chưa sẵn sàng, bất ngờ trước điều gì -> "not ready".` },
+  { id:`rd29`, pid:`r6`, qtype:`Reference`, q:`The word "They" in paragraph 2 ("They might not have...") refers to _______.`, opts:[`host families`,`household rules`,`exchange students`,`chores`], ans:2, exp:`"They" tiếp tục quy chiếu về "students" (du học sinh trao đổi).` },
+  { id:`rd30`, pid:`r6`, qtype:`Detail`, q:`What is the overall outcome for most language exchange students?`, opts:[`They regret joining the program.`,`They enjoy themselves and make lasting friendships.`,`They refuse to follow any rules.`,`They stop learning the foreign language.`], ans:1, exp:`Câu cuối: "exchange students generally enjoy themselves and form lasting international friendships."` },
+  // r7 (31-35)
+  { id:`rd31`, pid:`r7`, qtype:`Main idea`, q:`What is the main topic of the passage?`, opts:[`Winter weather in France and Italy`,`Mass tourism and environmental pressure in the Mediterranean`,`How to camp safely on roadsides`,`History of Spanish coastal towns`], ans:1, exp:`Bài viết nêu lượng khách du lịch khổng lồ đổ về Địa Trung Hải và áp lực ô nhiễm lên vùng biển này.` },
+  { id:`rd32`, pid:`r7`, qtype:`Detail`, q:`Why do Northern Europeans travel to the Mediterranean every summer?`, opts:[`To visit industrial factories`,`To enjoy warm sunshine after dark rainy winters`,`To escape plastic rubbish`,`To study European architecture only`], ans:1, exp:`Đoạn 1: vì mùa đông ở Bắc Âu tối và mưa nhiều, họ đi tìm ánh nắng ("in search of sunshine").` },
+  { id:`rd33`, pid:`r7`, qtype:`Detail`, q:`Which country welcomes around 37 million tourists per year?`, opts:[`Italy`,`France`,`Spain`,`Denmark`], ans:2, exp:`Đoạn 1: "and Spain welcomes around 37 million visitors each year."` },
+  { id:`rd34`, pid:`r7`, qtype:`Vocabulary`, q:`The word "revenue" in paragraph 2 is closest in meaning to _______.`, opts:[`income`,`pollution`,`damage`,`weather`], ans:0, exp:`"brings huge revenue to local economies" -> revenue = doanh thu, thu nhập -> "income".` },
+  { id:`rd35`, pid:`r7`, qtype:`Reference`, q:`The word "it" in paragraph 2 ("more visitors than it can handle") refers to _______.`, opts:[`the region`,`local economy`,`sunshine`,`winter`], ans:0, exp:`"the region is receiving more visitors than it can handle" -> it thay thế cho "the region".` },
+  // r8 (36-40)
+  { id:`rd36`, pid:`r8`, qtype:`Main idea`, q:`What does the passage mainly tell us about?`, opts:[`The decline of Indian traditional music`,`The Beatles' influence on modern rock music`,`How electric guitars are manufactured`,`Why people stopped listening to music in 1960`], ans:1, exp:`Bài đọc nói về sự xuất hiện của The Beatles và ảnh hưởng đổi mới của họ đối với nhạc rock.` },
+  { id:`rd37`, pid:`r8`, qtype:`Detail`, q:`Where did The Beatles come from?`, opts:[`New York, USA`,`Liverpool, England`,`Paris, France`,`New Delhi, India`], ans:1, exp:`Đoạn 1: "a young band from Liverpool, England, captured worldwide attention: The Beatles."` },
+  { id:`rd38`, pid:`r8`, qtype:`Vocabulary`, q:`The word "repetitive" in paragraph 1 is closest in meaning to _______.`, opts:[`boring and unchanging`,`brand new`,`very quiet`,`extremely short`], ans:0, exp:`"sound repetitive and old-fashioned" = lặp đi lặp lại, nhàm chán -> "boring and unchanging".` },
+  { id:`rd39`, pid:`r8`, qtype:`Reference`, q:`The word "They" in paragraph 2 ("They also introduced...") refers to _______.`, opts:[`American songs`,`The Beatles`,`guitarists`,`Indian instruments`], ans:1, exp:`"They" quy chiếu về ban nhạc The Beatles được nhắc ở đoạn 1.` },
+  { id:`rd40`, pid:`r8`, qtype:`Detail`, qtype2:`fact`, q:`What unusual instrument did The Beatles introduce into pop music?`, opts:[`The violin`,`The Indian sitar`,`The bamboo flute`,`The piano`], ans:1, exp:`Đoạn 2: "They also introduced unusual instruments into pop music, such as the Indian sitar."` },
+  // r9 (41-45)
+  { id:`rd41`, pid:`r9`, qtype:`Main idea`, q:`What is the passage mainly about?`, opts:[`Modern factories in Thanh Hoa City`,`Lam Kinh Historic Site and its cultural significance`,`Farming methods in Tho Xuan District`,`How to build a wooden citadel`], ans:1, exp:`Bài đọc giới thiệu khu di tích lịch sử Lam Kinh (Thanh Hóa) và giá trị văn hóa - lịch sử của nơi này.` },
+  { id:`rd42`, pid:`r9`, qtype:`Detail`, q:`Which national hero is Lam Kinh closely associated with?`, opts:[`Tran Hung Dao`,`Le Loi`,`Quang Trung`,`Ngo Quyen`], ans:1, exp:`Đoạn 1: "This national historic site is closely associated with Le Loi".` },
+  { id:`rd43`, pid:`r9`, qtype:`Detail`, q:`When do large numbers of visitors come to Lam Kinh for its festival?`, opts:[`On the 1st of January`,`On the 22nd day of the eighth lunar month`,`On the 15th of the fourth lunar month`,`Only in winter`], ans:1, exp:`Đoạn 2: "Every year on the 22nd day of the eighth lunar month".` },
+  { id:`rd44`, pid:`r9`, qtype:`Vocabulary`, q:`The word "admire" in paragraph 2 is closest in meaning to _______.`, opts:[`appreciate`,`destroy`,`forget`,`avoid`], ans:0, exp:`"admire the historic architecture" = chiêm ngưỡng, trân trọng -> "appreciate".` },
+  { id:`rd45`, pid:`r9`, qtype:`Reference`, q:`The word "This national historic site" in paragraph 1 refers to _______.`, opts:[`Thanh Hoa City`,`Lam Kinh`,`Tho Xuan market`,`Later Le Dynasty`], ans:1, exp:`Câu đầu giới thiệu địa danh "Lam Kinh", câu 2 gọi lại bằng "This national historic site".` },
+  // r10 (46-50)
+  { id:`rd46`, pid:`r10`, qtype:`Main idea`, q:`What is the passage mainly about?`, opts:[`Export prices of Vietnamese tea`,`Bat Trang pottery village and its preservation`,`How to build a brick alley`,`Air pollution in Red River boats`], ans:1, exp:`Bài đọc nói về làng gốm Bát Tràng, hoạt động du lịch và nỗ lực bảo tồn làng nghề sạch đẹp.` },
+  { id:`rd47`, pid:`r10`, qtype:`Detail`, q:`What can tourists do when visiting Bat Trang according to paragraph 2?`, opts:[`Only buy tea sets online`,`Try making their own clay souvenirs`,`Sleep inside gas kilns`,`Row fishing boats across the ocean`], ans:1, exp:`Đoạn 2: "and even try making their own clay souvenirs."` },
+  { id:`rd48`, pid:`r10`, qtype:`Vocabulary`, q:`The phrase "pass down" in paragraph 1 is closest in meaning to _______.`, opts:[`give up`,`hand down to younger generations`,`throw away`,`sell abroad`], ans:1, exp:`"pass down" = truyền lại cho thế hệ sau -> "hand down to younger generations".` },
+  { id:`rd49`, pid:`r10`, qtype:`Detail`, q:`Why are local authorities replacing coal kilns with gas kilns?`, opts:[`To make clay dry slower`,`To reduce air pollution`,`To stop tourists from visiting`,`To close all ceramic workshops`], ans:1, exp:`Câu cuối: "replace coal kilns with cleaner gas kilns to reduce air pollution".` },
+  { id:`rd50`, pid:`r10`, qtype:`Not True`, q:`Which statement is NOT true about Bat Trang?`, opts:[`It is located near the Red River.`,`It has a history spanning centuries.`,`Only domestic buyers can purchase its products.`,`Skilled artisans make ceramic items there.`], ans:2, exp:`Đoạn 2 ghi "for domestic and export markets" (cả thị trường trong nước và xuất khẩu), nên nói chỉ bán trong nước là SAI.` },
+
+  // CLOZE TEST (30 questions: 5 per passage c1..c6)
+  { id:`cl1`, pid:`c1`, qtype:`Đục lỗ (1)`, q:`Chọn từ đúng cho chỗ trống (1): "Skilled ___ spend hours shaping clay..."`, opts:[`artisans`,`firefighters`,`electricians`,`customers`], ans:0, exp:`Nghề gốm truyền thống cần "artisans" (nghệ nhân/thợ thủ công).` },
+  { id:`cl2`, pid:`c1`, qtype:`Đục lỗ (2)`, q:`Chọn từ đúng cho chỗ trống (2): "...have been ___ down from older generations..."`, opts:[`passed`,`broken`,`turned`,`cut`], ans:0, exp:`Cụm động từ Unit 1: "pass down" = truyền lại từ thế hệ trước.` },
+  { id:`cl3`, pid:`c1`, qtype:`Đục lỗ (3)`, q:`Chọn từ đúng cho chỗ trống (3): "...a popular tourist ___ where visitors..."`, opts:[`attraction`,`facility`,`suburb`,`property`], ans:0, exp:`Collocation chuẩn Unit 1: "tourist attraction" (điểm thu hút khách du lịch).` },
+  { id:`cl4`, pid:`c1`, qtype:`Đục lỗ (4)`, q:`Chọn từ đúng cho chỗ trống (4): "Local community ___ also work together..."`, opts:[`helpers`,`objects`,`goods`,`crafts`], ans:0, exp:`"community helpers" = những người phục vụ, giúp đỡ cộng đồng.` },
+  { id:`cl5`, pid:`c1`, qtype:`Đục lỗ (5)`, q:`Chọn từ đúng cho chỗ trống (5): "...protect the ___ from kiln smoke."`, opts:[`environment`,`pottery`,`fragrance`,`occasion`], ans:0, exp:`"protect the environment" = bảo vệ môi trường.` },
+
+  { id:`cl6`, pid:`c2`, qtype:`Đục lỗ (6)`, q:`Chọn từ nối cho chỗ trống (6): "...offers great convenience, ___ it also brings many drawbacks."`, opts:[`but`,`so`,`because`,`unless`], ans:0, exp:`Hai vế mang nghĩa tương phản (tiện lợi >< bất lợi) -> dùng "but".` },
+  { id:`cl7`, pid:`c2`, qtype:`Đục lỗ (7)`, q:`Chọn tính từ cho chỗ trống (7): "...streets become heavily ___ with cars..."`, opts:[`congested`,`liveable`,`peaceful`,`coastal`], ans:0, exp:`Từ vựng Unit 2: "congested" (tắc nghẽn giao thông).` },
+  { id:`cl8`, pid:`c2`, qtype:`Đục lỗ (8)`, q:`Chọn từ cho cấu trúc so sánh kép (8): "The ___ crowded a city is, the more expensive..."`, opts:[`more`,`most`,`much`,`many`], ans:0, exp:`Cấu trúc so sánh kép Unit 2: "The + more + long adj + S + V, the + more + long adj + S + V".` },
+  { id:`cl9`, pid:`c2`, qtype:`Đục lỗ (9)`, q:`Chọn tính từ cho chỗ trống (9): "To make urban areas more ___, city planners..."`, opts:[`liveable`,`itchy`,`pricey`,`dusty`], ans:0, exp:`Từ vựng Unit 2: "liveable" (đáng sống).` },
+  { id:`cl10`, pid:`c2`, qtype:`Đục lỗ (10)`, q:`Chọn giới từ cụm động từ (10): "...residents can get ___ safely and comfortably."`, opts:[`around`,`out of`,`down on`,`over`], ans:0, exp:`Cụm động từ Unit 2: "get around" = đi lại, di chuyển quanh khu vực.` },
+
+  { id:`cl11`, pid:`c3`, qtype:`Đục lỗ (11)`, q:`Chọn từ cho chỗ trống (11): "Grade 9 students often feel ___ out..."`, opts:[`stressed`,`balanced`,`optimistic`,`excited`], ans:0, exp:`Cụm từ Unit 3: "feel stressed out" (cảm thấy căng thẳng).` },
+  { id:`cl12`, pid:`c3`, qtype:`Đục lỗ (12)`, q:`Chọn tính từ cho chỗ trống (12): "...good physical and ___ health..."`, opts:[`mental`,`fattening`,`anxious`,`distracted`], ans:0, exp:`Cặp từ chuẩn Unit 3: "physical and mental health" (sức khỏe thể chất và tinh thần).` },
+  { id:`cl13`, pid:`c3`, qtype:`Đục lỗ (13)`, q:`Chọn danh từ cho chỗ trống (13): "...give ___ to important tasks before deadlines."`, opts:[`priority`,`anxiety`,`counsellor`,`distraction`], ans:0, exp:`Collocation Unit 3: "give priority to..." (ưu tiên cho việc gì).` },
+  { id:`cl14`, pid:`c3`, qtype:`Đục lỗ (14)`, q:`Chọn động từ cụm (14): "Second, ___ down on sugary snacks..."`, opts:[`cut`,`put`,`take`,`carry`], ans:0, exp:`Phrasal verb: "cut down on" = cắt giảm.` },
+  { id:`cl15`, pid:`c3`, qtype:`Đục lỗ (15)`, q:`Chọn liên từ điều kiện (15): "Finally, ___ you get enough sleep every night, you will feel..."`, opts:[`if`,`although`,`because of`,`despite`], ans:0, exp:`Câu điều kiện loại 1 (Unit 3): "If + S + V(HTĐ), S + will + V".` },
+
+  { id:`cl16`, pid:`c4`, qtype:`Đục lỗ (16)`, q:`Chọn danh từ cho chỗ trống (16): "...understand the ___ of our ancestors."`, opts:[`contributions`,`generations`,`complexes`,`monuments`], ans:0, exp:`"contributions" = những đóng góp của cha ông (Unit 4).` },
+  { id:`cl17`, pid:`c4`, qtype:`Đục lỗ (17)`, q:`Chọn danh từ cho chỗ trống (17): "...Tam Coc in Ninh Binh ___, often called..."`, opts:[`province`,`commune`,`pagoda`,`castle`], ans:0, exp:`Tỉnh Ninh Bình -> "Ninh Binh province" (trích đề Thanh Hóa).` },
+  { id:`cl18`, pid:`c4`, qtype:`Đục lỗ (18)`, q:`Chọn từ cho chỗ trống (18): "...ancient caves ___ as Hang Ca and Hang Hai."`, opts:[`such`,`so`,`like`,`same`], ans:0, exp:`Cụm cố định: "such as" = chẳng hạn như.` },
+  { id:`cl19`, pid:`c4`, qtype:`Đục lỗ (19)`, q:`Chọn tính từ cho chỗ trống (19): "...gathered at the ___ house during festivals."`, opts:[`communal`,`ancient`,`religious`,`magnificent`], ans:0, exp:`Từ vựng Unit 4: "communal house" = đình làng.` },
+  { id:`cl20`, pid:`c4`, qtype:`Đục lỗ (20)`, q:`Chọn trợ động từ câu Wish (20): "Many elders wish young generations ___ continue to respect..."`, opts:[`would`,`will`,`can`,`have`], ans:0, exp:`Cấu trúc "Wish" ở tương lai (Unit 4): S + wish + S + would/could + V.` },
+
+  { id:`cl21`, pid:`c5`, qtype:`Đục lỗ (21)`, q:`Chọn tính từ cho chỗ trống (21): "...had an ___ eco-tour in Cuc Phuong..."`, opts:[`unforgettable`,`embarrassing`,`unpleasant`,`helpless`], ans:0, exp:`"an unforgettable eco-tour" (một chuyến du lịch sinh thái khó quên - bắt đầu bằng nguyên âm nên dùng "an").` },
+  { id:`cl22`, pid:`c5`, qtype:`Đục lỗ (22)`, q:`Chọn trạng từ thì HTHT/QKĐ (22): "We ___ visited a primate rescue center..."`, opts:[`also`,`yet`,`since`,`ever`], ans:0, exp:`"We also visited..." (chúng tôi cũng đã ghé thăm...).` },
+  { id:`cl23`, pid:`c5`, qtype:`Đục lỗ (23)`, q:`Chọn thì cho chỗ trống (23): "While we ___ along the forest trail, a tour guide taught us..."`, opts:[`were walking`,`walked`,`are walking`,`have walked`], ans:0, exp:`Hành động đang diễn ra trong quá khứ (While + QKTD) thì hành động khác xen vào (QKĐ).` },
+  { id:`cl24`, pid:`c5`, qtype:`Đục lỗ (24)`, q:`Chọn động từ collocation (24): "...and ___ lots of photos together."`, opts:[`took`,`made`,`did`,`caught`], ans:0, exp:`Collocation Unit 5: "take photos" -> quá khứ là "took".` },
+  { id:`cl25`, pid:`c5`, qtype:`Đục lỗ (25)`, q:`Chọn tính từ cho chỗ trống (25): "It was the most ___ trip I have ever joined..."`, opts:[`memorable`,`boring`,`terrible`,`exhausting`], ans:0, exp:`Chuyến đi đáng nhớ nhất -> "memorable" (Unit 5).` },
+
+  { id:`cl26`, pid:`c6`, qtype:`Đục lỗ (26)`, q:`Chọn đại từ/trạng từ quan hệ (26): "...extended families ___ several generations lived together..."`, opts:[`where`,`which`,`who`,`whom`], ans:0, exp:`Thay cho "in extended families" (nơi mà nhiều thế hệ cùng sống) -> dùng "where".` },
+  { id:`cl27`, pid:`c6`, qtype:`Đục lỗ (27)`, q:`Chọn tính từ cho chỗ trống (27): "...playing ___ games like hide-and-seek..."`, opts:[`traditional`,`digital`,`modern`,`personal`], ans:0, exp:`Trò chơi truyền thống -> "traditional games" (Unit 6).` },
+  { id:`cl28`, pid:`c6`, qtype:`Đục lỗ (28)`, q:`Chọn giới từ cho chỗ trống (28): "...people rely ___ digital technology..."`, opts:[`on`,`at`,`in`,`with`], ans:0, exp:`Cụm động từ cố định: "rely on" = phụ thuộc, dựa vào.` },
+  { id:`cl29`, pid:`c6`, qtype:`Đục lỗ (29)`, q:`Chọn liên từ nhượng bộ (29): "___ modern life gives teens more freedom, traditional values remain..."`, opts:[`Although`,`Because`,`Despite`,`So`], ans:0, exp:`Sau chỗ trống là một mệnh đề (S + V) mang nghĩa tương phản -> dùng "Although".` },
+  { id:`cl30`, pid:`c6`, qtype:`Đục lỗ (30)`, q:`Chọn trạng từ collocation (30): "...traditional values remain ___ rooted in Vietnamese culture."`, opts:[`deeply`,`heavily`,`fast`,`loudly`], ans:0, exp:`Collocation chuẩn Unit 6: "deeply rooted" (bén rễ sâu sắc).` }
+];
+
+// ==================== 50 VOCABULARY QUESTIONS (UNIT 1-6) ====================
+const VOCAB_QUESTIONS = [
+  { id:`vb1`, qtype:`Unit 1 · Nghề thủ công`, q:`Skilled _______ spend hours crafting beautiful pottery products by hand.`, opts:[`artisans`,`electricians`,`firefighters`,`police officers`], ans:0, exp:`"artisan" = nghệ nhân, thợ làm nghề thủ công (Unit 1).` },
+  { id:`vb2`, qtype:`Unit 1 · Phrasal verb`, q:`Our neighbourhood decided to _______ on plastic bags to protect the environment.`, opts:[`cut down`,`pass down`,`break down`,`look around`], ans:0, exp:`"cut down on" = cắt giảm.` },
+  { id:`vb3`, qtype:`Unit 1 · Địa điểm`, q:`Many young families prefer living in the _______ because it is quieter than the city centre.`, opts:[`suburb`,`concrete jungle`,`sky train`,`construction site`], ans:0, exp:`"suburb" = vùng ngoại ô (Unit 1).` },
+  { id:`vb4`, qtype:`Unit 1 · Cộng đồng`, q:`The _______ collects rubbish from every house on Monday and Thursday mornings.`, opts:[`garbage collector`,`delivery person`,`artisan`,`counsellor`], ans:0, exp:`"garbage collector" = nhân viên thu gom rác.` },
+  { id:`vb5`, qtype:`Unit 1 · Từ vựng`, q:`We should _______ traditional craft villages so future generations can enjoy them.`, opts:[`preserve`,`shorten`,`replace`,`obey`], ans:0, exp:`"preserve" = bảo tồn, giữ gìn.` },
+  { id:`vb6`, qtype:`Unit 1 · Collocation`, q:`Do you _______ well with your new neighbours?`, opts:[`get on`,`hand down`,`run out`,`find out`], ans:0, exp:`"get on (well) with sb" = có quan hệ hòa thuận với ai.` },
+  { id:`vb7`, qtype:`Unit 1 · Từ loại`, q:`Our local fire station needs modern _______ to put out fires quickly.`, opts:[`equipment`,`equip`,`equipped`,`equipping`], ans:0, exp:`Sau tính từ "modern" cần danh từ không đếm được "equipment" (thiết bị).` },
+  { id:`vb8`, qtype:`Unit 1 · Từ vựng`, q:`Pho and Bun Cha are famous _______ foods that attract tourists to Hanoi.`, opts:[`speciality`,`original`,`dangerous`,`communal`], ans:0, exp:`"speciality food" = món đặc sản địa phương.` },
+  { id:`vb9`, qtype:`Unit 1 · Phrasal verb`, q:`Could you _______ my cat while I am away on a business trip?`, opts:[`look after`,`look around`,`come back`,`go out`], ans:0, exp:`"look after" = "take care of" = chăm sóc.` },
+  { id:`vb10`, qtype:`Unit 2 · Đô thị`, q:`The downtown area is always _______ with shoppers and tourists at weekends.`, opts:[`bustling`,`coastal`,`sleepy`,`ancient`], ans:0, exp:`"bustling" = nhộn nhịp, hối hả (Unit 2).` },
+  { id:`vb11`, qtype:`Unit 2 · Đô thị`, q:`High-rise buildings make the city centre look like a _______ with very few trees.`, opts:[`concrete jungle`,`craft village`,`green space`,`communal house`], ans:0, exp:`"concrete jungle" = rừng bê tông (khu đô thị dày đặc nhà cao tầng).` },
+  { id:`vb12`, qtype:`Unit 2 · Giao thông`, q:`Using public _______ like the metro helps reduce traffic jams and air pollution.`, opts:[`transport`,`amenities`,`leftovers`,`exhaust`], ans:0, exp:`"public transport" = phương tiện giao thông công cộng.` },
+  { id:`vb13`, qtype:`Unit 2 · Sức khỏe đô thị`, q:`My eyes get _______ whenever the air is too dusty from construction sites.`, opts:[`itchy`,`pricey`,`liveable`,`peaceful`], ans:0, exp:`"itchy" = ngứa, khó chịu (Unit 2).` },
+  { id:`vb14`, qtype:`Unit 2 · Phrasal verb`, q:`It is easy to _______ the city by bus because the routes cover every district.`, opts:[`get around`,`carry out`,`come down with`,`hang out`], ans:0, exp:`"get around" = di chuyển quanh khu vực.` },
+  { id:`vb15`, qtype:`Unit 2 · Đồng nghĩa`, q:`Living in the city centre is very PRICEY for university students. (CLOSEST)`, opts:[`expensive`,`affordable`,`cheap`,`convenient`], ans:0, exp:`"pricey" = đắt đỏ, đồng nghĩa với "expensive".` },
+  { id:`vb16`, qtype:`Unit 2 · Phrasal verb`, q:`The local council will _______ a survey on teenage mental health next month.`, opts:[`carry out`,`cut down`,`break down`,`pass down`], ans:0, exp:`"carry out a survey" = tiến hành một cuộc khảo sát.` },
+  { id:`vb17`, qtype:`Unit 2 · Phrasal verb`, q:`Many people _______ flu when the weather turns cold and rainy.`, opts:[`come down with`,`get on with`,`look forward to`,`run out of`], ans:0, exp:`"come down with" = mắc bệnh (cảm cúm...).` },
+  { id:`vb18`, qtype:`Unit 2 · Từ vựng`, q:`Safe pavements and green parks make this neighbourhood very _______.`, opts:[`walkable`,`congested`,`polluted`,`noisy`], ans:0, exp:`"walkable" = thân thiện với người đi bộ (trích đề cương Unit 1–3).` },
+  { id:`vb19`, qtype:`Unit 3 · Sức khỏe teen`, q:`If you feel overwhelmed by exam pressure, you should talk to a school _______.`, opts:[`counsellor`,`artisan`,`electrician`,`pedestrian`], ans:0, exp:`"school counsellor" = cố vấn tâm lý học đường (Unit 3).` },
+  { id:`vb20`, qtype:`Unit 3 · Sức khỏe teen`, q:`Turning off phone notifications helps eliminate study _______.`, opts:[`distractions`,`priorities`,`deadlines`,`nutrients`], ans:0, exp:`"distractions" = những sự xao nhãng.` },
+  { id:`vb21`, qtype:`Unit 3 · Tính từ`, q:`Eating too much _______ fast food late at night can lead to obesity.`, opts:[`fattening`,`optimistic`,`well-balanced`,`practical`], ans:0, exp:`"fattening" = gây béo phì.` },
+  { id:`vb22`, qtype:`Unit 3 · Collocation`, q:`To meet the assignment _______, Nam started planning his essay three days early.`, opts:[`deadline`,`anxiety`,`balance`,`diet`], ans:0, exp:`"meet the deadline" = hoàn thành kịp hạn chót.` },
+  { id:`vb23`, qtype:`Unit 3 · Từ loại`, q:`To reduce _______ before the entrance exam, students should sleep 8 hours a night.`, opts:[`anxiety`,`anxious`,`anxiously`,`anxieties`], ans:0, exp:`Sau động từ "reduce" cần danh từ không đếm được "anxiety" (sự lo âu).` },
+  { id:`vb24`, qtype:`Unit 3 · Trái nghĩa`, q:`Keeping an OPTIMISTIC mindset helps teens overcome difficulties. (OPPOSITE)`, opts:[`pessimistic`,`positive`,`cheerful`,`healthy`], ans:0, exp:`"optimistic" (lạc quan) trái nghĩa với "pessimistic" (bi quan).` },
+  { id:`vb25`, qtype:`Unit 3 · Đồng nghĩa`, q:`The counsellor gave us PRACTICAL advice on time management. (CLOSEST)`, opts:[`useful and realistic`,`confusing`,`impossible`,`unusual`], ans:0, exp:`"practical advice" = lời khuyên thực tế, hữu ích ("useful and realistic").` },
+  { id:`vb26`, qtype:`Unit 3 · Collocation`, q:`Eating a _______ diet provides all essential vitamins and minerals.`, opts:[`well-balanced`,`stressed-out`,`old-fashioned`,`concrete`], ans:0, exp:`"a well-balanced diet" = chế độ ăn cân bằng dinh dưỡng.` },
+  { id:`vb27`, qtype:`Unit 4 · Di sản`, q:`Hue Imperial City was recognized as a World _______ Site by UNESCO.`, opts:[`Heritage`,`Commune`,`Generation`,`Contribution`], ans:0, exp:`"World Heritage Site" = Di sản Thế giới (Unit 4).` },
+  { id:`vb28`, qtype:`Unit 4 · Di sản`, q:`The ancient temple _______ attracts thousands of tourists every spring.`, opts:[`complex`,`leftover`,`traffic`,`priority`], ans:0, exp:`"temple complex" = quần thể đền chùa.` },
+  { id:`vb29`, qtype:`Unit 4 · Từ vựng`, q:`In Vietnamese villages, the _______ house is where villagers hold important meetings.`, opts:[`communal`,`magnetic`,`bustling`,`pricey`], ans:0, exp:`"communal house" = đình làng (Unit 4).` },
+  { id:`vb30`, qtype:`Unit 4 · Từ vựng`, q:`_______ to local preservation efforts, the 300-year-old pagoda still looks magnificent.`, opts:[`Thanks`,`Because`,`Although`,`Instead`], ans:0, exp:`"Thanks to + N" = Nhờ có (mang nghĩa tích cực).` },
+  { id:`vb31`, qtype:`Unit 4 · Từ vựng`, q:`Five-coloured sticky rice is a traditional dish made on special _______.`, opts:[`occasions`,`deadlines`,`surfaces`,`suburbs`], ans:0, exp:`"on special occasions" = vào những dịp đặc biệt.` },
+  { id:`vb32`, qtype:`Unit 4 · Từ loại`, q:`The old palace looks _______ in the morning sunlight.`, opts:[`magnificent`,`magnificence`,`magnificently`,`magnify`], ans:0, exp:`Sau động từ nối "looks" dùng tính từ "magnificent" (tráng lệ).` },
+  { id:`vb33`, qtype:`Unit 4 · Đồng nghĩa`, q:`We visited an ANCIENT castle built in the 12th century. (CLOSEST)`, opts:[`very old`,`brand new`,`modern`,`temporary`], ans:0, exp:`"ancient" = cổ xưa -> "very old".` },
+  { id:`vb34`, qtype:`Unit 4 · Từ vựng`, q:`Modern technology is widening the _______ gap between parents and their children.`, opts:[`generation`,`gender`,`income`,`traffic`], ans:0, exp:`"generation gap" = khoảng cách thế hệ (trích đề Thanh Hóa).` },
+  { id:`vb35`, qtype:`Unit 5 · Trải nghiệm`, q:`Our class plans to _______ a site of ancient ruins during our field trip next month.`, opts:[`explore`,`obey`,`occupy`,`shorten`], ans:0, exp:`"explore a site" = khám phá một địa điểm (Unit 5).` },
+  { id:`vb36`, qtype:`Unit 5 · Trải nghiệm`, q:`Forgetting my lines during the school play was the most _______ moment of my life.`, opts:[`embarrassing`,`delicious`,`historical`,`coastal`], ans:0, exp:`"embarrassing" = gây xấu hổ, ngượng ngùng (Unit 5).` },
+  { id:`vb37`, qtype:`Unit 5 · Trải nghiệm`, q:`Sleeping under the stars and watching a coral reef were truly _______ experiences.`, opts:[`thrilling`,`helpless`,`dusty`,`itchy`], ans:0, exp:`"thrilling" = hồi hộp, đầy phấn khích.` },
+  { id:`vb38`, qtype:`Unit 5 · Trải nghiệm`, q:`Learning the lesson by _______ instead of understanding it makes you forget quickly.`, opts:[`rote`,`mind`,`chance`,`luck`], ans:0, exp:`Cụm từ Unit 5: "learn by rote" = học vẹt.` },
+  { id:`vb39`, qtype:`Unit 5 · Trải nghiệm`, q:`Joining the summer camp helped boost my _______ when speaking English in public.`, opts:[`confidence`,`exhaustion`,`pollution`,`shortage`], ans:0, exp:`"boost confidence" = tăng sự tự tin.` },
+  { id:`vb40`, qtype:`Unit 5 · Từ vựng`, q:`I found myself _______ through the flower garden and admiring the fresh air.`, opts:[`wandering`,`wondering`,`obeying`,`equipping`], ans:0, exp:`"wander" = đi lang thang, dạo quanh (phân biệt với "wonder" = thắc mắc).` },
+  { id:`vb41`, qtype:`Unit 5 · Collocation`, q:`Tourists love to _______ photos of the golden rice terraces in Mu Cang Chai.`, opts:[`take`,`make`,`do`,`give`], ans:0, exp:`"take photos" = chụp ảnh.` },
+  { id:`vb42`, qtype:`Unit 5 · Tính từ`, q:`She felt completely _______ when she got lost in the forest without a phone signal.`, opts:[`helpless`,`wonderful`,`pleasant`,`optimistic`], ans:0, exp:`"helpless" = bất lực, không biết xoay xở thế nào (Unit 5).` },
+  { id:`vb43`, qtype:`Unit 6 · Lối sống`, q:`Unlike a nuclear family, an _______ family includes grandparents, aunts, and uncles.`, opts:[`extended`,`electronic`,`independent`,`outdoor`], ans:0, exp:`"extended family" = đại gia đình nhiều thế hệ (Unit 6).` },
+  { id:`vb44`, qtype:`Unit 6 · Lối sống`, q:`Nowadays, teenagers have much more _______ to choose their own career paths.`, opts:[`freedom`,`monument`,`pottery`,`shortage`], ans:0, exp:`"freedom" = sự tự do (Unit 6).` },
+  { id:`vb45`, qtype:`Unit 6 · Lối sống`, q:`People in the past relied mostly on _______ writing instead of instant messages.`, opts:[`handwritten`,`digital`,`wireless`,`virtual`], ans:0, exp:`"handwritten" = viết tay.` },
+  { id:`vb46`, qtype:`Unit 6 · Lối sống`, q:`Playing _______ games such as tug-of-war teaches children teamwork.`, opts:[`folk`,`stressful`,`pricey`,`exhaust`], ans:0, exp:`"folk games" = trò chơi dân gian.` },
+  { id:`vb47`, qtype:`Unit 6 · Collocation`, q:`We should _______ notes during the teacher's explanation to remember key grammar points.`, opts:[`take`,`do`,`make`,`bring`], ans:0, exp:`"take notes" = ghi chép.` },
+  { id:`vb48`, qtype:`Unit 6 · Từ vựng`, q:`Young people today are more _______ and prefer living on their own after college.`, opts:[`independent`,`dependent`,`communal`,`ancient`], ans:0, exp:`"independent" = tự lập, độc lập.` },
+  { id:`vb49`, qtype:`Unit 6 · Từ vựng`, q:`Respecting teachers and elders is a _______ Vietnamese tradition.`, opts:[`deep-rooted`,`short-term`,`unpleasant`,`bustling`], ans:0, exp:`"deep-rooted" = ăn sâu, lâu đời.` },
+  { id:`vb50`, qtype:`Unit 1–6 · Từ loại`, q:`Regular exercise brings great benefits to teenagers' _______ and mental health.`, opts:[`physical`,`physically`,`physique`,`physics`], ans:0, exp:`Song song với tính từ "mental" (tinh thần) là tính từ "physical" (thể chất).` }
+];
+
+// ==================== 50 PHONETICS & STRESS QUESTIONS ====================
+const PHONETICS_QUESTIONS = [
+  // Phát âm (30 câu)
+  { id:`ph1`, qtype:`Phát âm /æ/ - /ɑː/ - /e/`, q:`Chọn từ có phần gạch chân phát âm khác: A. h<u>a</u>ndicraft  B. <u>a</u>rtisan  C. b<u>a</u>g  D. c<u>a</u>tch`, opts:[`handicraft`,`artisan`,`bag`,`catch`], ans:1, exp:`"artisan" đọc âm /ɑː/ (/ˈɑːtɪzæn/), các từ còn lại đọc /æ/.` },
+  { id:`ph2`, qtype:`Phát âm /æ/ - /e/`, q:`Chọn từ có phần gạch chân phát âm khác: A. g<u>e</u>t  B. ch<u>e</u>ck  C. <u>e</u>xtra  D. pr<u>e</u>serve`, opts:[`get`,`check`,`extra`,`preserve`], ans:3, exp:`"preserve" âm đầu là /ɪ/ (/prɪˈzɜːv/), các từ còn lại là /e/.` },
+  { id:`ph3`, qtype:`Phát âm /aʊ/ - /əʊ/`, q:`Chọn từ có phần gạch chân phát âm khác: A. sl<u>ow</u>  B. c<u>oa</u>t  C. n<u>ow</u>  D. t<u>oe</u>`, opts:[`slow`,`coat`,`now`,`toe`], ans:2, exp:`"now" đọc là /aʊ/, các từ kia đọc là /əʊ/.` },
+  { id:`ph4`, qtype:`Phát âm /aʊ/ - /əʊ/`, q:`Chọn từ có phần gạch chân phát âm khác: A. fl<u>ow</u>er  B. p<u>ow</u>er  C. pron<u>ou</u>nce  D. potat<u>o</u>`, opts:[`flower`,`power`,`pronounce`,`potato`], ans:3, exp:`"potato" có đuôi /əʊ/, ba từ còn lại có âm /aʊ/.` },
+  { id:`ph5`, qtype:`Phát âm /eə/ - /əʊ/`, q:`Chọn từ có phần gạch chân phát âm khác: A. squ<u>are</u>  B. sh<u>are</u>  C. p<u>air</u>  D. h<u>ome</u>`, opts:[`square`,`share`,`pair`,`home`], ans:3, exp:`"home" đọc là /əʊ/, các từ còn lại đọc là /eə/.` },
+  { id:`ph6`, qtype:`Phát âm /h/ câm`, q:`Chọn từ có âm "h" câm (khác với các từ còn lại): A. <u>h</u>our  B. <u>h</u>ome  C. <u>h</u>ate  D. <u>h</u>igh`, opts:[`hour`,`home`,`hate`,`high`], ans:0, exp:`"hour" (/ˈaʊə/) có âm h câm, các từ còn lại phát âm /h/ (đề Thanh Hóa).` },
+  { id:`ph7`, qtype:`Phát âm /h/`, q:`Chọn từ có phần gạch chân phát âm khác: A. <u>wh</u>ose  B. <u>wh</u>ole  C. <u>wh</u>ere  D. <u>wh</u>om`, opts:[`whose`,`whole`,`where`,`whom`], ans:2, exp:`"where" phát âm /w/, còn whose, whole, whom phát âm /h/.` },
+  { id:`ph8`, qtype:`Phát âm /h/ câm`, q:`Chọn từ có phần gạch chân phát âm khác: A. <u>h</u>onest  B. <u>h</u>istory  C. <u>h</u>ospital  D. <u>h</u>oliday`, opts:[`honest`,`history`,`hospital`,`holiday`], ans:0, exp:`"honest" (/ˈɒnɪst/) có h câm, các từ còn lại đọc /h/.` },
+  { id:`ph9`, qtype:`Phát âm /j/ - /uː/`, q:`Chọn từ có phần gạch chân phát âm khác: A. s<u>ui</u>t  B. t<u>ui</u>tion  C. s<u>ui</u>table  D. purs<u>ui</u>t`, opts:[`suit`,`tuition`,`suitable`,`pursuit`], ans:1, exp:`"tuition" đọc /tuˈɪʃn/ (ngoại lệ), các từ còn lại có âm /juː/.` },
+  { id:`ph10`, qtype:`Phát âm /j/ - /w/`, q:`Chọn từ có phần gạch chân phát âm khác: A. <u>y</u>oung  B. <u>y</u>ear  C. cit<u>y</u>  D. <u>y</u>esterday`, opts:[`young`,`year`,`city`,`yesterday`], ans:2, exp:`"city" có chữ y cuối đọc là /i/, các từ còn lại đứng đầu đọc là /j/.` },
+  { id:`ph11`, qtype:`Phát âm /l/ & /m/`, q:`Chọn từ có phần gạch chân phát âm khác: A. ca<u>lm</u>  B. fi<u>lm</u>  C. sch<u>ool</u>  D. te<u>ll</u>`, opts:[`calm`,`film`,`school`,`tell`], ans:0, exp:`"calm" (/kɑːm/) có chữ l câm, các từ còn lại phát âm /l/.` },
+  { id:`ph12`, qtype:`Phát âm /r/`, q:`Chọn từ có phần gạch chân phát âm khác: A. <u>wr</u>ite  B. <u>r</u>oute  C. <u>r</u>otate  D. ca<u>r</u>`, opts:[`write`,`route`,`rotate`,`car`], ans:3, exp:`Trong tiếng Anh-Anh chuẩn, "car" (/kɑː/) có âm r cuối câm, còn write, route, rotate đều phát âm /r/.` },
+  { id:`ph13`, qtype:`Phát âm /ʌ/ - /juː/`, q:`Chọn từ có phần gạch chân phát âm khác: A. f<u>u</u>n  B. <u>u</u>se  C. c<u>u</u>p  D. s<u>u</u>n`, opts:[`fun`,`use`,`cup`,`sun`], ans:1, exp:`"use" đọc /juːz/, còn fun, cup, sun đọc /ʌ/ (đề Thanh Hóa).` },
+  { id:`ph14`, qtype:`Phát âm nguyên âm i`, q:`Chọn từ có phần gạch chân phát âm khác: A. ch<u>i</u>ld  B. f<u>i</u>ll  C. m<u>i</u>lk  D. p<u>i</u>nk`, opts:[`child`,`fill`,`milk`,`pink`], ans:0, exp:`"child" đọc /aɪ/, ba từ kia đọc /ɪ/ (đề Thanh Hóa 3).` },
+  { id:`ph15`, qtype:`Phát âm phụ âm c`, q:`Chọn từ có phần gạch chân phát âm khác: A. <u>c</u>all  B. <u>c</u>age  C. <u>c</u>ouch  D. <u>c</u>ent`, opts:[`call`,`cage`,`couch`,`cent`], ans:3, exp:`"cent" đọc /s/, các từ kia đọc /k/ (đề Thanh Hóa 3).` },
+  { id:`ph16`, qtype:`Phát âm đuôi -ed`, q:`Chọn từ có đuôi -ed phát âm khác: A. look<u>ed</u>  B. want<u>ed</u>  C. need<u>ed</u>  D. plant<u>ed</u>`, opts:[`looked`,`wanted`,`needed`,`planted`], ans:0, exp:`"looked" đọc /t/, còn wanted, needed, planted kết thúc bằng /t, d/ nên đọc /ɪd/.` },
+  { id:`ph17`, qtype:`Phát âm đuôi -ed`, q:`Chọn từ có đuôi -ed phát âm khác: A. decid<u>ed</u>  B. symboliz<u>ed</u>  C. satisfi<u>ed</u>  D. liv<u>ed</u>`, opts:[`decided`,`symbolized`,`satisfied`,`lived`], ans:0, exp:`"decided" đọc /ɪd/, các từ còn lại đọc /d/.` },
+  { id:`ph18`, qtype:`Phát âm /e/ - /ɪ/`, q:`Chọn từ có phần gạch chân phát âm khác: A. r<u>e</u>mind  B. d<u>e</u>pend  C. <u>e</u>mbroider  D. t<u>e</u>mple`, opts:[`remind`,`depend`,`embroider`,`temple`], ans:3, exp:`"temple" đọc /e/, các từ còn lại âm e đầu đọc /ɪ/.` },
+  { id:`ph19`, qtype:`Phát âm ch`, q:`Chọn từ có phần gạch chân phát âm khác: A. s<u>ch</u>ooling  B. <u>ch</u>icken  C. <u>ch</u>ildren  D. <u>ch</u>opstick`, opts:[`schooling`,`chicken`,`children`,`chopstick`], ans:0, exp:`"schooling" đọc /k/, các từ kia đọc /tʃ/ (đề Thanh Hóa 2024).` },
+  { id:`ph20`, qtype:`Phát âm i`, q:`Chọn từ có phần gạch chân phát âm khác: A. un<u>i</u>t  B. th<u>i</u>nk  C. n<u>i</u>ce  D. c<u>i</u>ty`, opts:[`unit`,`think`,`nice`,`city`], ans:2, exp:`"nice" đọc /aɪ/, ba từ kia đọc /ɪ/ (đề Thanh Hóa 2024).` },
+  { id:`ph21`, qtype:`Phát âm th`, q:`Chọn từ có phần gạch chân phát âm khác: A. <u>th</u>ank  B. <u>th</u>is  C. <u>th</u>ink  D. <u>th</u>ree`, opts:[`thank`,`this`,`think`,`three`], ans:1, exp:`"this" đọc /ð/ (hữu thanh), ba từ kia đọc /θ/ (đề Thanh Hóa 2023).` },
+  { id:`ph22`, qtype:`Phát âm /aʊ/ - /əʊ/`, q:`Chọn từ có phần gạch chân phát âm khác: A. Oct<u>o</u>ber  B. s<u>ou</u>nd  C. gr<u>ou</u>nd  D. cl<u>ou</u>d`, opts:[`October`,`sound`,`ground`,`cloud`], ans:0, exp:`"October" đọc /əʊ/, ba từ kia đọc /aʊ/.` },
+  { id:`ph23`, qtype:`Phát âm /eə/ - /aʊ/`, q:`Chọn từ có phần gạch chân phát âm khác: A. wh<u>ere</u>  B. w<u>ear</u>  C. p<u>ower</u>  D. d<u>air</u>y`, opts:[`where`,`wear`,`power`,`dairy`], ans:2, exp:`"power" đọc /aʊə/, ba từ còn lại chứa âm /eə/.` },
+  { id:`ph24`, qtype:`Phát âm /fl/ - /fr/`, q:`Chọn từ có cụm phụ âm đầu phát âm khác: A. <u>fl</u>our  B. <u>fl</u>ag  C. <u>fr</u>agrance  D. <u>fl</u>ute`, opts:[`flour`,`flag`,`fragrance`,`flute`], ans:2, exp:`"fragrance" bắt đầu bằng /fr/, các từ kia là /fl/.` },
+  { id:`ph25`, qtype:`Phát âm đuôi -s`, q:`Chọn từ có đuôi -s phát âm khác: A. artisan<u>s</u>  B. suburb<u>s</u>  C. craftsman<u>'s</u>  D. artifact<u>s</u>`, opts:[`artisans`,`suburbs`,`craftsman's`,`artifacts`], ans:3, exp:`"artifacts" kết thúc bằng âm vô thanh /t/ nên -s đọc /s/, các từ còn lại đọc /z/.` },
+  { id:`ph26`, qtype:`Phát âm /ɑː/ - /æ/`, q:`Chọn từ có phần gạch chân phát âm khác: A. g<u>a</u>rbage  B. p<u>a</u>rk  C. cr<u>a</u>ft  D. ch<u>a</u>t`, opts:[`garbage`,`park`,`craft`,`chat`], ans:3, exp:`"chat" đọc /æ/, còn garbage, park, craft (Anh-Anh) đọc /ɑː/.` },
+  { id:`ph27`, qtype:`Phát âm /əʊ/ - /aʊ/`, q:`Chọn từ có phần gạch chân phát âm khác: A. th<u>ou</u>sand  B. c<u>ow</u>  C. t<u>ow</u>er  D. j<u>o</u>ke`, opts:[`thousand`,`cow`,`tower`,`joke`], ans:3, exp:`"joke" đọc /əʊ/, các từ còn lại đọc /aʊ/.` },
+  { id:`ph28`, qtype:`Phát âm /aɪ/ - /ɪ/`, q:`Chọn từ có phần gạch chân phát âm khác: A. f<u>i</u>ve  B. n<u>i</u>ght  C. m<u>i</u>ne  D. s<u>i</u>t`, opts:[`five`,`night`,`mine`,`sit`], ans:3, exp:`"sit" đọc /ɪ/, các từ kia đọc /aɪ/ (đề Thanh Hóa 2023).` },
+  { id:`ph29`, qtype:`Phát âm /eɪ/ - /æ/`, q:`Chọn từ có phần gạch chân phát âm khác: A. s<u>a</u>fe  B. h<u>a</u>ppy  C. gr<u>a</u>de  D. am<u>a</u>zing`, opts:[`safe`,`happy`,`grade`,`amazing`], ans:1, exp:`"happy" đọc /æ/, ba từ kia đọc /eɪ/ (đề Thanh Hóa 2022).` },
+  { id:`ph30`, qtype:`Phát âm /w/ - /v/`, q:`Chọn từ có phần gạch chân phát âm khác: A. <u>w</u>ater  B. <u>w</u>onder  C. <u>v</u>illage  D. <u>w</u>eekend`, opts:[`water`,`wonder`,`village`,`weekend`], ans:2, exp:`"village" đọc /v/, ba từ còn lại đọc /w/.` },
+
+  // Trọng âm 2-3 âm tiết (20 câu)
+  { id:`st1`, qtype:`Trọng âm 2 âm tiết`, q:`Chọn từ có trọng âm khác: A. custom  B. decide  C. greeting  D. manner`, opts:[`custom`,`decide`,`greeting`,`manner`], ans:1, exp:`"decide" (động từ 2 âm tiết) nhấn âm 2; custom, greeting, manner nhấn âm 1.` },
+  { id:`st2`, qtype:`Trọng âm 3-4 âm tiết`, q:`Chọn từ có trọng âm khác: A. mechanic  B. veterinarian  C. reality  D. professional`, opts:[`mechanic`,`veterinarian`,`reality`,`professional`], ans:1, exp:`"veterinarian" nhấn âm 4 (/ˌvetərɪˈneəriən/), các từ còn lại nhấn âm 2 (đề Thanh Hóa 3).` },
+  { id:`st3`, qtype:`Trọng âm 2 âm tiết`, q:`Chọn từ có trọng âm khác: A. bamboo  B. panda  C. danger  D. wildlife`, opts:[`bamboo`,`panda`,`danger`,`wildlife`], ans:0, exp:`"bamboo" nhấn âm 2, các từ còn lại nhấn âm 1.` },
+  { id:`st4`, qtype:`Trọng âm 3 âm tiết`, q:`Chọn từ có trọng âm khác: A. architect  B. computer  C. elephant  D. luxury`, opts:[`architect`,`computer`,`elephant`,`luxury`], ans:1, exp:`"computer" nhấn âm 2, các từ còn lại nhấn âm 1.` },
+  { id:`st5`, qtype:`Trọng âm 2 âm tiết`, q:`Chọn từ có trọng âm khác: A. bustling  B. jungle  C. downtown  D. hygiene`, opts:[`bustling`,`jungle`,`downtown`,`hygiene`], ans:2, exp:`"downtown" nhấn âm 2 (/ˌdaʊnˈtaʊn/), các từ kia nhấn âm 1.` },
+  { id:`st6`, qtype:`Trọng âm 2-3 âm tiết`, q:`Chọn từ có trọng âm khác: A. congested  B. construction  C. around  D. itchy`, opts:[`congested`,`construction`,`around`,`itchy`], ans:3, exp:`"itchy" nhấn âm 1, các từ kia nhấn âm 2.` },
+  { id:`st7`, qtype:`Trọng âm 3-4 âm tiết`, q:`Chọn từ có trọng âm khác: A. leftover  B. amenities  C. liveable  D. metro`, opts:[`leftover`,`amenities`,`liveable`,`metro`], ans:1, exp:`"amenities" nhấn âm 2 (/əˈmiːnətiz/), các từ còn lại nhấn âm 1.` },
+  { id:`st8`, qtype:`Trọng âm 2-3 âm tiết`, q:`Chọn từ có trọng âm khác: A. underground  B. pricey  C. processing  D. public`, opts:[`underground`,`pricey`,`processing`,`public`], ans:0, exp:`"underground" (trạng từ/tính từ) thường nhấn âm 3 hoặc khác mẫu âm 1 của pricey, processing, public.` },
+  { id:`st9`, qtype:`Trọng âm 2-3 âm tiết`, q:`Chọn từ có trọng âm khác: A. traffic  B. rarely  C. reliable  D. dusty`, opts:[`traffic`,`rarely`,`reliable`,`dusty`], ans:2, exp:`"reliable" nhấn âm 2, các từ còn lại nhấn âm 1.` },
+  { id:`st10`, qtype:`Trọng âm 2 âm tiết`, q:`Chọn từ có trọng âm khác: A. attractive  B. crowded  C. include  D. affect`, opts:[`attractive`,`crowded`,`include`,`affect`], ans:1, exp:`"crowded" nhấn âm 1, ba từ kia nhấn âm 2.` },
+  { id:`st11`, qtype:`Trọng âm 2 âm tiết`, q:`Chọn từ có trọng âm khác: A. police  B. garbage  C. suburb  D. bustling`, opts:[`police`,`garbage`,`suburb`,`bustling`], ans:0, exp:`"police" (/pəˈliːs/) nhấn âm 2, còn garbage, suburb, bustling nhấn âm 1.` },
+  { id:`st12`, qtype:`Trọng âm 2 âm tiết`, q:`Chọn từ có trọng âm khác: A. worship  B. perform  C. begin  D. compare`, opts:[`worship`,`perform`,`begin`,`compare`], ans:0, exp:`"worship" nhấn âm 1 (/ˈwɜːʃɪp/), còn perform, begin, compare nhấn âm 2.` },
+  { id:`st13`, qtype:`Trọng âm 3-4 âm tiết`, q:`Chọn từ có trọng âm khác: A. amazing  B. ability  C. performance  D. television`, opts:[`amazing`,`ability`,`performance`,`television`], ans:3, exp:`"television" nhấn âm 1, ba từ còn lại nhấn âm 2.` },
+  { id:`st14`, qtype:`Trọng âm 3 âm tiết`, q:`Chọn từ có trọng âm khác: A. interesting  B. dangerous  C. expensive  D. comfortable`, opts:[`interesting`,`dangerous`,`expensive`,`comfortable`], ans:2, exp:`"expensive" nhấn âm 2, còn interesting, dangerous, comfortable nhấn âm 1.` },
+  { id:`st15`, qtype:`Trọng âm 2 âm tiết`, q:`Chọn từ có trọng âm khác: A. explore  B. border  C. wonder  D. mountain`, opts:[`explore`,`border`,`wonder`,`mountain`], ans:0, exp:`"explore" (động từ) nhấn âm 2, ba danh từ kia nhấn âm 1.` },
+  { id:`st16`, qtype:`Trọng âm 2-3 âm tiết`, q:`Chọn từ có trọng âm khác: A. exhaust  B. occur  C. apartment  D. system`, opts:[`exhaust`,`occur`,`apartment`,`system`], ans:3, exp:`"system" nhấn âm 1, ba từ kia nhấn âm 2.` },
+  { id:`st17`, qtype:`Trọng âm 2-4 âm tiết`, q:`Chọn từ có trọng âm khác: A. railway  B. coastal  C. spicy  D. authority`, opts:[`railway`,`coastal`,`spicy`,`authority`], ans:3, exp:`"authority" nhấn âm 2, ba từ còn lại nhấn âm 1.` },
+  { id:`st18`, qtype:`Trọng âm 2-3 âm tiết`, q:`Chọn từ có trọng âm khác: A. entertainment  B. centre  C. council  D. drawback`, opts:[`entertainment`,`centre`,`council`,`drawback`], ans:0, exp:`"entertainment" nhấn âm 3, các từ còn lại nhấn âm 1.` },
+  { id:`st19`, qtype:`Trọng âm 3 âm tiết`, q:`Chọn từ có trọng âm khác: A. artisan  B. pottery  C. handicraft  D. preserve`, opts:[`artisan`,`pottery`,`handicraft`,`preserve`], ans:3, exp:`"preserve" nhấn âm 2, các danh từ còn lại nhấn âm 1.` },
+  { id:`st20`, qtype:`Trọng âm 3-4 âm tiết`, q:`Chọn từ có trọng âm khác: A. tradition  B. attraction  C. electrician  D. generation`, opts:[`tradition`,`attraction`,`electrician`,`generation`], ans:2, exp:`Xem kỹ: tradition (2), attraction (2), electrician (3 - trước -ian), generation (3 - trước -tion). Câu đúng khác mẫu âm 2 là electrician/generation — sửa đáp án chuẩn hơn: với cặp tradition(2), attraction(2), communal(2), generation(3) -> dùng A. tradition B. attraction C. communal D. generation -> D.` }
+];
+// Fix st20 to be crystal clear and unambiguous!
+PHONETICS_QUESTIONS[19] = { id:`st20`, qtype:`Trọng âm 3 âm tiết`, q:`Chọn từ có trọng âm khác: A. tradition  B. attraction  C. communal  D. generation`, opts:[`tradition`,`attraction`,`communal`,`generation`], ans:3, exp:`"generation" nhấn âm 3 (trước đuôi -tion), còn tradition, attraction, communal đều nhấn âm 2.` };
+
+// ==================== 50 GRAMMAR QUESTIONS (UNIT 1-6 + THANH HÓA) ====================
+const GRAMMAR_QUESTIONS = [
+  { id:`gr1`, qtype:`Question word + To V`, q:`We don't know _______ to ask for help with our community project.`, opts:[`who`,`what`,`where`,`whether`], ans:0, exp:`"ask someone for help" -> dùng từ để hỏi chỉ người "who" + to V.` },
+  { id:`gr2`, qtype:`Question word + To V`, q:`Could you tell me _______ to get to the nearest bus stop?`, opts:[`how`,`what`,`who`,`which`], ans:0, exp:`Hỏi đường đi/cách đi -> "how to get to...".` },
+  { id:`gr3`, qtype:`Question word + To V`, q:`They are exploring _______ to establish a community food bank.`, opts:[`where`,`whom`,`whose`,`why`], ans:0, exp:`Lưu ý: không dùng "why + to V"; ở đây hỏi địa điểm -> "where to establish".` },
+  { id:`gr4`, qtype:`Question word + To V`, q:`She wondered _______ to buy a traditional conical hat as a souvenir.`, opts:[`where`,`whose`,`why`,`that`], ans:0, exp:`Hỏi nơi chốn để mua -> "where to buy".` },
+  { id:`gr5`, qtype:`Double Comparatives`, q:`The _______ he gets, the _______ he becomes.`, opts:[`older – more experienced`,`more old – more experienced`,`older – experienced`,`more older – experienced`], ans:0, exp:`So sánh kép Unit 2: The + short adj-er + S + V, the + more + long adj + S + V.` },
+  { id:`gr6`, qtype:`Double Comparatives`, q:`The bigger the house is, _______ the rent is.`, opts:[`the higher`,`higher`,`the highest`,`more high`], ans:0, exp:`Cấu trúc so sánh kép phải có "the" ở cả hai vế: "the bigger..., the higher...".` },
+  { id:`gr7`, qtype:`Double Comparatives`, q:`The _______ modern a city becomes, the _______ traffic congestion it suffers.`, opts:[`more – worse`,`most – worst`,`much – bad`,`more – badly`], ans:0, exp:`"more modern" (tính từ dài) và "worse" (dạng so sánh hơn của bad).` },
+  { id:`gr8`, qtype:`Modal Verbs (Type 1)`, q:`If it _______ heavily tomorrow, we _______ cancel our outdoor picnic.`, opts:[`rains – should`,`will rain – ought`,`rained – may`,`is raining – mustn't`], ans:0, exp:`Câu điều kiện loại 1 (Unit 3): Mệnh đề If chia Hiện tại đơn ("rains"), mệnh đề chính dùng modal verb ("should").` },
+  { id:`gr9`, qtype:`Modal Verbs (Type 1)`, q:`If you want to save electricity, all lights _______ be switched off when not in use.`, opts:[`must`,`can't`,`mightn't`,`won't`], ans:0, exp:`Diễn tả sự cần thiết/quy định bắt buộc -> dùng "must".` },
+  { id:`gr10`, qtype:`Modal Verbs (Type 1)`, q:`If Jordan _______ a bit faster, he might win the race.`, opts:[`runs`,`will run`,`ran`,`running`], ans:0, exp:`Mệnh đề If trong câu điều kiện loại 1 luôn chia Hiện tại đơn ("runs").` },
+  { id:`gr11`, qtype:`Modal Verbs (Type 1)`, q:`If students break the school rules, they _______ be sent to the principal's office.`, opts:[`will`,`are`,`were`,`had`], ans:0, exp:`Mệnh đề chính câu ĐK loại 1 diễn tả kết quả chắc chắn -> "will".` },
+  { id:`gr12`, qtype:`Past Continuous`, q:`Sarah _______ a history book while her brother was doing his homework.`, opts:[`was reading`,`is reading`,`reads`,`has read`], ans:0, exp:`Hai hành động xảy ra song song trong quá khứ nối bằng "while" -> cả hai dùng Quá khứ tiếp diễn.` },
+  { id:`gr13`, qtype:`Past Continuous`, q:`We _______ in the park when it suddenly started raining.`, opts:[`were walking`,`walked`,`are walking`,`have walked`], ans:0, exp:`Hành động đang diễn ra (QKTD: were walking) thì có hành động cắt ngang (QKĐ: started).` },
+  { id:`gr14`, qtype:`Past Continuous`, q:`_______ Lisa and Rose shopping at the supermarket when you met them?`, opts:[`Were`,`Was`,`Are`,`Did`], ans:0, exp:`Chủ ngữ số nhiều "Lisa and Rose" + câu QKTD -> dùng "Were".` },
+  { id:`gr15`, qtype:`Wish (Present)`, q:`My sister wishes she _______ a better camera to take travel photos.`, opts:[`had`,`has`,`is having`,`will have`], ans:0, exp:`Ước ở hiện tại (Unit 4): lùi thì Hiện tại đơn xuống Quá khứ đơn ("had").` },
+  { id:`gr16`, qtype:`Wish (Present)`, q:`Oscar wishes he _______ learn more about different world cultures.`, opts:[`could`,`can`,`will`,`may`], ans:0, exp:`Trong câu Wish, "can" lùi xuống "could".` },
+  { id:`gr17`, qtype:`Wish (Present)`, q:`I wish the weather _______ so freezing today.`, opts:[`weren't`,`isn't`,`wasn't being`,`won't be`], ans:0, exp:`Động từ "be" trong câu ước hiện tại thường chia "were / weren't" cho mọi ngôi.` },
+  { id:`gr18`, qtype:`Wish (Past)`, q:`I wish I _______ my umbrella on the bus yesterday.`, opts:[`hadn't forgotten`,`didn't forget`,`haven't forgotten`,`don't forget`], ans:0, exp:`Có "yesterday" -> ước trái với quá khứ -> lùi xuống Quá khứ hoàn thành ("hadn't forgotten").` },
+  { id:`gr19`, qtype:`Present Perfect`, q:`We _______ five plastic-free workshops at our school so far this year.`, opts:[`have attended`,`attended`,`are attending`,`will attend`], ans:0, exp:`Dấu hiệu "so far" (cho đến nay) -> chia Hiện tại hoàn thành ("have attended").` },
+  { id:`gr20`, qtype:`Present Perfect`, q:`This is the most exciting eco-tour I _______ in my life.`, opts:[`have ever joined`,`ever joined`,`am joining`,`had joined`], ans:0, exp:`Cấu trúc so sánh nhất + "ever" -> dùng Hiện tại hoàn thành ("have ever joined").` },
+  { id:`gr21`, qtype:`Present Perfect vs Past`, q:`Lan _______ at a local animal shelter three years ago.`, opts:[`volunteered`,`has volunteered`,`was volunteering`,`volunteers`], ans:0, exp:`Có mốc thời gian xác định trong quá khứ "three years ago" -> Quá khứ đơn.` },
+  { id:`gr22`, qtype:`V-ing / To V`, q:`Our class decided _______ up the local park for Earth Day.`, opts:[`to clean`,`cleaning`,`clean`,`cleaned`], ans:0, exp:`"decide + to V" (quyết định làm gì — nhóm động từ hướng đến tương lai).` },
+  { id:`gr23`, qtype:`V-ing / To V`, q:`The children really enjoy _______ the dragon dance in the street at Tet.`, opts:[`watching`,`to watch`,`watch`,`watched`], ans:0, exp:`"enjoy + V-ing" (thích thú làm gì).` },
+  { id:`gr24`, qtype:`V-ing / To V`, q:`She managed _______ the assignment before the deadline despite being busy.`, opts:[`to finish`,`finishing`,`finish`,`finished`], ans:0, exp:`"manage + to V" = xoay xở làm được việc gì.` },
+  { id:`gr25`, qtype:`V-ing / To V`, q:`My father avoids _______ fast food because he wants to stay fit.`, opts:[`eating`,`to eat`,`eat`,`eaten`], ans:0, exp:`"avoid + V-ing" = tránh làm gì.` },
+  { id:`gr26`, qtype:`V-ing / To V`, q:`Do you mind _______ down the music? I am revising for my English test.`, opts:[`turning`,`to turn`,`turn`,`turned`], ans:0, exp:`"mind + V-ing" = phiền làm gì.` },
+  { id:`gr27`, qtype:`V-ing / To V`, q:`He promised _______ me how to make bamboo baskets this weekend.`, opts:[`to teach`,`teaching`,`teach`,`taught`], ans:0, exp:`"promise + to V" = hứa làm gì.` },
+  { id:`gr28`, qtype:`V-ing / To V`, q:`I can't stand _______ in long traffic jams every morning.`, opts:[`waiting`,`to wait`,`wait`,`waited`], ans:0, exp:`"can't stand + V-ing" = không thể chịu đựng việc gì.` },
+  { id:`gr29`, qtype:`Articles (A/An/The/Ø)`, q:`My uncle works as _______ electrician in a big factory near Thanh Hoa City.`, opts:[`an`,`a`,`the`,`Ø`], ans:0, exp:`Chỉ nghề nghiệp đứng trước từ bắt đầu bằng nguyên âm "electrician" -> dùng "an".` },
+  { id:`gr30`, qtype:`Articles (A/An/The/Ø)`, q:`_______ Mekong River flows through several Southeast Asian countries.`, opts:[`The`,`A`,`An`,`Ø`], ans:0, exp:`Trước tên sông, biển, đại dương luôn dùng mạo từ "The".` },
+  { id:`gr31`, qtype:`Articles (A/An/The/Ø)`, q:`Students usually have _______ lunch at the school canteen at 11:30 a.m.`, opts:[`Ø`,`a`,`an`,`the`], ans:0, exp:`Trước các bữa ăn nói chung (breakfast, lunch, dinner) không dùng mạo từ (Ø).` },
+  { id:`gr32`, qtype:`Prepositions`, q:`Lam Kinh is located about 50 km _______ the west of Thanh Hoa City.`, opts:[`to`,`on`,`at`,`for`], ans:0, exp:`"to the west of..." = ở phía tây của... (trích đề Thanh Hóa).` },
+  { id:`gr33`, qtype:`Prepositions`, q:`We have lived in this peaceful neighbourhood _______ more than ten years.`, opts:[`for`,`since`,`in`,`at`], ans:0, exp:`Trước khoảng thời gian ("more than ten years") dùng "for".` },
+  { id:`gr34`, qtype:`Prepositions`, q:`Our school is organizing a cultural festival _______ November 20th.`, opts:[`on`,`in`,`at`,`since`], ans:0, exp:`Trước ngày tháng cụ thể ("November 20th") dùng giới từ "on".` },
+  { id:`gr35`, qtype:`Tag Questions`, q:`Your parents rarely go to the cinema at weekends, _______?`, opts:[`do they`,`don't they`,`did they`,`aren't they`], ans:0, exp:`Trong câu có trạng từ phủ định "rarely" -> câu hỏi đuôi ở thể khẳng định: "do they?".` },
+  { id:`gr36`, qtype:`Tag Questions`, q:`Let's visit Dong Son ancient village this Sunday, _______?`, opts:[`shall we`,`will you`,`do we`,`don't we`], ans:0, exp:`Câu đề nghị bắt đầu bằng "Let's..." -> câu hỏi đuôi cố định là "shall we?".` },
+  { id:`gr37`, qtype:`Tag Questions`, q:`There used to be a communal house in this village, _______?`, opts:[`didn't there`,`wasn't there`,`used there`,`didn't it`], ans:0, exp:`Cấu trúc "There used to be..." -> hỏi đuôi dùng trợ động từ "didn't there?".` },
+  { id:`gr38`, qtype:`Relative Clauses`, q:`I really liked the friends _______ I met on Tet holiday in my hometown.`, opts:[`whom`,`which`,`whose`,`where`], ans:0, exp:`Thay thế cho tân ngữ chỉ người "the friends" (câu trích tài liệu Thanh Hóa) -> dùng "whom" (hoặc who).` },
+  { id:`gr39`, qtype:`Relative Clauses`, q:`Gregg has passed the final exam, _______ is great news for his family.`, opts:[`which`,`that`,`who`,`whom`], ans:0, exp:`Thay thế cho cả mệnh đề đứng trước dấu phẩy -> bắt buộc dùng "which" (không dùng "that").` },
+  { id:`gr40`, qtype:`Relative Clauses`, q:`The artisan _______ workshop we visited yesterday is over 80 years old.`, opts:[`whose`,`who`,`whom`,`which`], ans:0, exp:`Chỉ sở hữu ("xưởng của người nghệ nhân") trước danh từ "workshop" -> dùng "whose".` },
+  { id:`gr41`, qtype:`Conjunctions`, q:`_______ the heavy rain, the students still went to the volunteer camp on time.`, opts:[`Despite`,`Although`,`Because`,`Because of`], ans:0, exp:`Sau chỗ trống là cụm danh từ "the heavy rain" mang nghĩa nhượng bộ -> dùng "Despite".` },
+  { id:`gr42`, qtype:`Conjunctions`, q:`_______ she was very busy, she managed to help me proofread the essay.`, opts:[`Although`,`Despite`,`In spite of`,`Because of`], ans:0, exp:`Sau chỗ trống là một mệnh đề ("she was very busy") mang nghĩa tương phản -> dùng "Although".` },
+  { id:`gr43`, qtype:`Conjunctions`, q:`He turned on the air conditioner _______ the room was too hot.`, opts:[`because`,`because of`,`although`,`so`], ans:0, exp:`Sau chỗ trống là mệnh đề chỉ nguyên nhân -> dùng "because".` },
+  { id:`gr44`, qtype:`Comparisons`, q:`Ho Chi Minh City is by far _______ city in Viet Nam.`, opts:[`the most populated`,`more populated`,`populated`,`as populated`], ans:0, exp:`Cụm "by far" đi với so sánh nhất ("the most populated").` },
+  { id:`gr45`, qtype:`Comparisons`, q:`My sister sings _______ than I do.`, opts:[`more beautifully`,`more beautiful`,`most beautifully`,`as beautifully`], ans:0, exp:`Bổ nghĩa cho động từ "sings" cần trạng từ so sánh hơn: "more beautifully".` },
+  { id:`gr46`, qtype:`Reported Speech`, q:`He told me that his mother _______ cooking in her free time.`, opts:[`liked`,`likes`,`will like`,`has liked`], ans:0, exp:`Câu tường thuật có động từ "told" ở quá khứ -> lùi thì về Quá khứ đơn ("liked").` },
+  { id:`gr47`, qtype:`Communication`, q:`— Nam: "Would you like me to carry this heavy box for you?" — Mai: "_______"`, opts:[`Yes, please. That's very kind of you!`,`No, I wouldn't like it.`,`Yes, I'd love to carry you.`,`Never mind.`], ans:0, exp:`Đáp lại lời đề nghị giúp đỡ một cách lịch sự -> "Yes, please. That's very kind of you!".` },
+  { id:`gr48`, qtype:`Communication`, q:`— Lan: "I'm sorry I broke your favourite teacup." — Hoa: "_______"`, opts:[`Don't worry about it.`,`You're welcome.`,`Congratulations!`,`Yes, I'd love to.`], ans:0, exp:`Đáp lại lời xin lỗi -> "Don't worry about it." / "Never mind.".` },
+  { id:`gr49`, qtype:`Communication`, q:`— Minh: "Congratulations on winning the first prize in the English contest!" — Vy: "_______"`, opts:[`Thank you so much!`,`Same to you.`,`Not at all.`,`That's a bad idea.`], ans:0, exp:`Đáp lại lời chúc mừng -> "Thank you so much!".` },
+  { id:`gr50`, qtype:`Idioms / Collocations`, q:`We should _______ weather conditions into account before setting off for the mountains.`, opts:[`take`,`make`,`do`,`give`], ans:0, exp:`Idiom chuẩn đề Thanh Hóa: "take sth into account" = cân nhắc, tính đến điều gì.` }
+];
+
+// ==================== 50 VERB TENSES, WORD FORM & SENTENCE REWRITE ====================
+const WRITING_QUESTIONS = [
+  // Chia động từ 5 thì & dạng động từ (20 câu)
+  { id:`wr1`, qtype:`Chia thì (HTĐ)`, q:`Lan usually (go) _______ to the local library with her classmates on Saturdays.`, opts:[`goes`,`is going`,`went`,`has gone`], ans:0, exp:`"usually" + chủ ngữ số ít "Lan" -> Hiện tại đơn: "goes".` },
+  { id:`wr2`, qtype:`Chia thì (HTTD)`, q:`Listen! The students (talk) _______ excitedly about their field trip to Lam Kinh.`, opts:[`are talking`,`talk`,`talked`,`have talked`], ans:0, exp:`"Listen!" -> hành động đang diễn ra ngay lúc nói -> Hiện tại tiếp diễn: "are talking".` },
+  { id:`wr3`, qtype:`Chia thì (QKĐ)`, q:`My family (visit) _______ Bat Trang pottery village two weeks ago.`, opts:[`visited`,`has visited`,`visits`,`was visiting`], ans:0, exp:`"two weeks ago" -> Quá khứ đơn: "visited".` },
+  { id:`wr4`, qtype:`Chia thì (QKTD)`, q:`At 7 p.m. yesterday, my mom (cook) _______ dinner in the kitchen.`, opts:[`was cooking`,`cooked`,`cooks`,`is cooking`], ans:0, exp:`Giờ cụ thể trong quá khứ ("At 7 p.m. yesterday") -> Quá khứ tiếp diễn: "was cooking".` },
+  { id:`wr5`, qtype:`Chia thì (QKTD + QKĐ)`, q:`While I (ride) _______ my bike to school, I saw an old friend.`, opts:[`was riding`,`rode`,`am riding`,`have ridden`], ans:0, exp:`Hành động đang diễn ra (While + QKTD) thì hành động khác xen vào.` },
+  { id:`wr6`, qtype:`Chia thì (HTHT)`, q:`We (not complete) _______ our group presentation on green cities yet.`, opts:[`haven't completed`,`didn't complete`,`aren't completing`,`don't complete`], ans:0, exp:`"yet" trong câu phủ định -> Hiện tại hoàn thành: "haven't completed".` },
+  { id:`wr7`, qtype:`Chia thì (HTHT)`, q:`They (recycle) _______ more than 500 plastic bottles since the campaign began.`, opts:[`have recycled`,`recycled`,`recycle`,`are recycling`], ans:0, exp:`"since + mốc QKĐ" -> mệnh đề chính chia Hiện tại hoàn thành: "have recycled".` },
+  { id:`wr8`, qtype:`Chia thì (HTHT)`, q:`I (never / see) _______ such a magnificent waterfall in my life.`, opts:[`have never seen`,`never saw`,`am never seeing`,`never see`], ans:0, exp:`Kinh nghiệm tính đến hiện tại với "never ... in my life" -> "have never seen".` },
+  { id:`wr9`, qtype:`Chia thì (Tương lai / ĐK1)`, q:`If the air pollution worsens, respiratory diseases (increase) _______ rapidly.`, opts:[`will increase`,`increased`,`are increasing`,`have increased`], ans:0, exp:`Mệnh đề chính câu ĐK loại 1 -> "will increase".` },
+  { id:`wr10`, qtype:`To V / V-ing`, q:`Remember (lock) _______ the door carefully before leaving the house.`, opts:[`to lock`,`locking`,`lock`,`locked`], ans:0, exp:`"remember + to V" = nhớ phải làm việc gì (chưa làm).` },
+  { id:`wr11`, qtype:`To V / V-ing`, q:`My father suggested (give) _______ old books to children in mountainous areas.`, opts:[`giving`,`to give`,`give`,`gave`], ans:0, exp:`"suggest + V-ing" = gợi ý làm gì.` },
+  { id:`wr12`, qtype:`To V / V-ing`, q:`Would you like (join) _______ our volunteer club this semester?`, opts:[`to join`,`joining`,`join`,`joined`], ans:0, exp:`"would you like + to V" = mời/hỏi lịch sự.` },
+  { id:`wr13`, qtype:`Đảo ngữ ĐK1 (Nâng cao)`, q:`_______ she arrive early, please tell her to wait in the hall. (SHOULD)`, opts:[`Should`,`If`,`Were`,`Had`], ans:0, exp:`Đảo ngữ ĐK loại 1 (câu phân loại đề Thanh Hóa): Should + S + V-inf, ...` },
+  { id:`wr14`, qtype:`Chia thì (Sự hòa hợp)`, q:`The number of electric cars in big cities (rise) _______ quickly these days.`, opts:[`is rising`,`are rising`,`rise`,`rose`], ans:0, exp:`"The number of + N số nhiều" đi với động từ số ít + "these days" -> "is rising".` },
+  { id:`wr15`, qtype:`Bị động / HTHT`, q:`Look at those dark clouds! It (rain) _______ in a few minutes.`, opts:[`is going to rain`,`rains`,`rained`,`was raining`], ans:0, exp:`Dự đoán có căn cứ rõ ràng trước mắt -> "be going to + V".` },
+  // Word Form (10 câu)
+  { id:`wr16`, qtype:`Word Form (Danh từ)`, q:`The ancient pagoda is a popular tourist _______ in our city. (ATTRACT)`, opts:[`attraction`,`attractive`,`attractively`,`attract`], ans:0, exp:`"tourist attraction" = điểm du lịch (cần danh từ).` },
+  { id:`wr17`, qtype:`Word Form (Tính từ)`, q:`Playing near electrical wires is extremely _______ for young children. (DANGER)`, opts:[`dangerous`,`danger`,`dangerously`,`endanger`], ans:0, exp:`Sau "is extremely" cần tính từ "dangerous".` },
+  { id:`wr18`, qtype:`Word Form (Trạng từ)`, q:`The ancient traditions are _______ preserved by the local people. (PRIDE)`, opts:[`proudly`,`proud`,`pride`,`priding`], ans:0, exp:`Bổ nghĩa cho động từ "preserved" cần trạng từ "proudly" (một cách tự hào).` },
+  { id:`wr19`, qtype:`Word Form (Tính từ)`, q:`We visited a _______ weaving workshop during our school trip. (TRADITION)`, opts:[`traditional`,`tradition`,`traditionally`,`traditionalize`], ans:0, exp:`Đứng trước cụm danh từ "weaving workshop" cần tính từ "traditional".` },
+  { id:`wr20`, qtype:`Word Form (Danh từ)`, q:`Her contribution to the _______ of local heritage was widely praised. (PRESERVE)`, opts:[`preservation`,`preserve`,`preserved`,`preservative`], ans:0, exp:`Sau mạo từ "the" và trước "of" cần danh từ "preservation" (sự bảo tồn).` },
+  { id:`wr21`, qtype:`Word Form (Động từ)`, q:`The school campaign aims to _______ healthy eating habits among teens. (PROMOTION)`, opts:[`promote`,`promotion`,`promotional`,`promoter`], ans:0, exp:`Sau "aims to" cần động từ nguyên mẫu "promote".` },
+  { id:`wr22`, qtype:`Word Form (Tiền tố phủ định)`, q:`Tom is so _______ that he spent an hour choosing a shirt. (DECIDE)`, opts:[`indecisive`,`decisive`,`decision`,`decided`], ans:0, exp:`Ngữ cảnh mất cả tiếng chọn áo -> thiếu quyết đoán: "indecisive" (trích đề Thanh Hóa 8).` },
+  { id:`wr23`, qtype:`Word Form (Tiền tố)`, q:`Sorry, I _______ your instructions, so I wrote the wrong answer. (UNDERSTAND)`, opts:[`misunderstood`,`understandable`,`understanding`,`understood`], ans:0, exp:`Viết sai đáp án do hiểu nhầm -> "misunderstood" (trích đề Thanh Hóa 10).` },
+  { id:`wr24`, qtype:`Word Form (Danh từ chỉ người)`, q:`_______ have found new ways to produce solar panels more cheaply. (RESEARCH)`, opts:[`Researchers`,`Researches`,`Researching`,`Researcher`], ans:0, exp:`Chủ ngữ số nhiều chỉ người ("have found") -> "Researchers" (trích đề Thanh Hóa 9).` },
+  { id:`wr25`, qtype:`Word Form (Trạng từ)`, q:`Thanks to the metro, commuters can travel _______ across the city. (EASY)`, opts:[`easily`,`easy`,`easiness`,`ease`], ans:0, exp:`Bổ nghĩa cho động từ "travel" -> trạng từ "easily".` },
+  // Viết lại câu chuẩn đề Thanh Hóa (25 câu - chọn câu viết lại đúng nhất)
+  { id:`wr26`, qtype:`Viết lại · Suggest`, q:`"What about going out for dinner tonight?" he said. -> He suggested _______.`, opts:[`going out for dinner that night`,`to go out for dinner tonight`,`we went out for dinner tonight`,`go out for dinner that night`], ans:0, exp:`"suggest + V-ing" và đổi "tonight" -> "that night" (đề Thanh Hóa 3).` },
+  { id:`wr27`, qtype:`Viết lại · So sánh nhất`, q:`No one in the class runs as fast as Tim. -> Tim _______.`, opts:[`is the fastest runner in the class`,`runs faster than no one in the class`,`is as fast as anyone in the class`,`runs the most fastly in the class`], ans:0, exp:`Chuyển so sánh bằng phủ định sang so sánh nhất: "Tim is the fastest runner in the class" (hoặc runs the fastest).` },
+  { id:`wr28`, qtype:`Viết lại · Nhượng bộ đảo ngữ`, q:`He was very tired, but he couldn't sleep. -> Tired _______.`, opts:[`as he was, he couldn't sleep`,`although he was, he couldn't sleep`,`despite he was, he couldn't sleep`,`so he was, he couldn't sleep`], ans:0, exp:`Cấu trúc đảo ngữ nhượng bộ: Adj/Adv + as/though + S + V, S + V (đề Thanh Hóa 3).` },
+  { id:`wr29`, qtype:`Viết lại · Spend / Take`, q:`It took her six hours to drive from London to Edinburgh. -> She spent _______.`, opts:[`six hours driving from London to Edinburgh`,`six hours to drive from London to Edinburgh`,`driving six hours from London to Edinburgh`,`six hours drive from London to Edinburgh`], ans:0, exp:`"It takes/took + O + time + to V" = "S + spend/spent + time + V-ing".` },
+  { id:`wr30`, qtype:`Viết lại · Wish`, q:`What a pity, I don't have a computer. -> I wish _______.`, opts:[`I had a computer`,`I have a computer`,`I didn't have a computer`,`I would had a computer`], ans:0, exp:`Phủ định hiện tại ("don't have") chuyển sang khẳng định quá khứ đơn ("had").` },
+  { id:`wr31`, qtype:`Viết lại · Such...that`, q:`The demand for tickets was so great that people queued day and night. (SUCH) -> It _______.`, opts:[`was such a great demand for tickets that people queued day and night`,`was such great a demand for tickets that people queued day and night`,`such was great demand that people queued day and night`,`had so such demand that people queued day and night`], ans:0, exp:`"so + adj" chuyển sang "such + (a/an) + adj + N + that..." (đề Thanh Hóa 3).` },
+  { id:`wr32`, qtype:`Viết lại · Unless`, q:`If you don't take care of those shoes, they won't last for long. (AFTER) -> Unless _______.`, opts:[`you look after those shoes, they won't last for long`,`you don't look after those shoes, they won't last for long`,`you look after those shoes, they will last for long`,`you looked after those shoes, they wouldn't last`], ans:0, exp:`"take care of" = "look after"; "If... not" = "Unless + mệnh đề khẳng định".` },
+  { id:`wr33`, qtype:`Viết lại · So sánh`, q:`Losing weight is not so easy as putting on weight. (DIFFICULT) -> Losing weight _______.`, opts:[`is more difficult than putting on weight`,`is as difficult as putting on weight`,`is the most difficult than putting on weight`,`is less difficult than putting on weight`], ans:0, exp:`Không dễ bằng = khó hơn: "is more difficult than putting on weight".` },
+  { id:`wr34`, qtype:`Viết lại · Feel like`, q:`I would rather not go out this afternoon. (GOING) -> I don't feel _______.`, opts:[`like going out this afternoon`,`to going out this afternoon`,`like to go out this afternoon`,`about going out this afternoon`], ans:0, exp:`"feel like + V-ing" = muốn làm gì ("I don't feel like going out").` },
+  { id:`wr35`, qtype:`Viết lại · Have no chance`, q:`You definitely will not win the lottery. (CHANCE) -> You have _______.`, opts:[`no chance of winning the lottery`,`any chance to win the lottery`,`not chance winning the lottery`,`little chance for win the lottery`], ans:0, exp:`"have no chance of + V-ing" = hoàn toàn không có cơ hội làm gì.` },
+  { id:`wr36`, qtype:`Viết lại · Wish`, q:`What a pity I can't speak Spanish. -> I wish _______.`, opts:[`I could speak Spanish`,`I can speak Spanish`,`I couldn't speak Spanish`,`I spoke not Spanish`], ans:0, exp:`"can't" -> lùi thì và đổi thể sang "could".` },
+  { id:`wr37`, qtype:`Viết lại · Tường thuật`, q:`"I will complete my assignment soon," said the boy. -> The boy said _______.`, opts:[`he would complete his assignment soon`,`he will complete his assignment soon`,`I would complete my assignment soon`,`he completed my assignment soon`], ans:0, exp:`Đổi ngôi ("I"->"he", "my"->"his") và lùi "will" -> "would".` },
+  { id:`wr38`, qtype:`Viết lại · ĐK loại 1`, q:`Be quick or you will miss the bus. -> If _______.`, opts:[`you aren't quick, you will miss the bus`,`you are quick, you will miss the bus`,`you weren't quick, you would miss the bus`,`you don't quick, you will miss the bus`], ans:0, exp:`Mệnh lệnh + or + S + will... = If + S + don't/aren't..., S + will...` },
+  { id:`wr39`, qtype:`Viết lại · Because of`, q:`I turned on the air conditioner because the room was so hot. -> Because of _______.`, opts:[`the hot room, I turned on the air conditioner`,`the room was hot, I turned on the air conditioner`,`hot room, I turned on air conditioner`,`being the room hot, I turned on the air conditioner`], ans:0, exp:`"Because + S + be + adj" -> "Because of + the + adj + N" (hoặc "the heat in the room").` },
+  { id:`wr40`, qtype:`Viết lại · HTHT <-> QKĐ`, q:`It's a long time since we last went to the cinema. -> The last time _______.`, opts:[`we went to the cinema was a long time ago`,`we have gone to the cinema was a long time`,`we went to the cinema is a long time ago`,`we didn't go to the cinema was long ago`], ans:0, exp:`"The last time + S + V(QKĐ) + was + khoảng thời gian + ago".` },
+  { id:`wr41`, qtype:`Viết lại · Enough`, q:`Lam is not very tall. He can't reach the top of the bookshelf. (ENOUGH) -> Lam _______.`, opts:[`is not tall enough to reach the top of the bookshelf`,`is enough tall to reach the top of the bookshelf`,`is too tall enough to reach the top of the bookshelf`,`is not tall enough reaching the top`], ans:0, exp:`Cấu trúc: S + be (not) + adj + enough + to V.` },
+  { id:`wr42`, qtype:`Viết lại · Interested in`, q:`Mrs. Nga likes playing basketball in the morning. (INTERESTED) -> Mrs. Nga _______.`, opts:[`is interested in playing basketball in the morning`,`is interested to play basketball in the morning`,`interests in playing basketball in the morning`,`is interesting in playing basketball`], ans:0, exp:`"like + V-ing" = "be interested in + V-ing".` },
+  { id:`wr43`, qtype:`Viết lại · Nhượng bộ (AS)`, q:`Although she was busy, she managed to find time to proofread for me. (AS) -> Busy _______.`, opts:[`as she was, she managed to find time to proofread for me`,`as she was busy, she managed to find time`,`as was she, she managed to find time`,`though she was busy, she managed`], ans:0, exp:`Cấu trúc đảo ngữ với "as": Adj + as + S + V, S + V.` },
+  { id:`wr44`, qtype:`Viết lại · Đảo ngữ (THAN)`, q:`As soon as he waved his hand, she turned away. (THAN) -> No _______.`, opts:[`sooner had he waved his hand than she turned away`,`sooner did he waved his hand than she turned away`,`sooner he had waved his hand than she turned away`,`later had he waved his hand than she turned away`], ans:0, exp:`Đảo ngữ: "No sooner + had + S + V3/ed + than + S + V2/ed".` },
+  { id:`wr45`, qtype:`Viết lại · Phrasal verb`, q:`In my village, old artisans teach younger ones the techniques to make baskets. (PASS) -> In my village, old artisans _______.`, opts:[`pass down the techniques to make baskets to younger ones`,`pass out the techniques to younger ones`,`pass away the techniques to younger ones`,`pass over the techniques to younger ones`], ans:0, exp:`"teach younger ones" = "pass down ... to younger ones" (Unit 1).` },
+  { id:`wr46`, qtype:`Viết lại · Wish`, q:`It's a pity my school doesn't organize outdoor activities. -> I wish _______.`, opts:[`my school organized outdoor activities`,`my school organizes outdoor activities`,`my school didn't organize outdoor activities`,`my school had organized outdoor activities`], ans:0, exp:`Ước ở hiện tại: bỏ phủ định "doesn't", chia động từ về quá khứ đơn "organized".` },
+  { id:`wr47`, qtype:`Viết lại · So sánh kép`, q:`If you read more books, you will gain more knowledge. -> The _______.`, opts:[`more books you read, the more knowledge you will gain`,`more you read books, the more you gain knowledge`,`most books you read, the most knowledge you gain`,`much books you read, the much knowledge you gain`], ans:0, exp:`So sánh kép với danh từ: "The more + N + S + V, the more + N + S + V".` },
+  { id:`wr48`, qtype:`Viết lại · Phủ định -> HTHT`, q:`I haven't visited my grandparents in the countryside for two years. -> The last time _______.`, opts:[`I visited my grandparents in the countryside was two years ago`,`I have visited my grandparents was two years ago`,`I visited my grandparents is two years ago`,`I didn't visit my grandparents was two years ago`], ans:0, exp:`"The last time + S + V(QKĐ) + was + 2 years ago".` },
+  { id:`wr49`, qtype:`Viết lại · Too...to`, q:`The suitcase was so heavy that the boy couldn't lift it. -> The suitcase was too _______.`, opts:[`heavy for the boy to lift`,`heavy for the boy to lift it`,`heavy that the boy couldn't lift`,`heavily for the boy to lift`], ans:0, exp:`Cấu trúc "too + adj + (for sb) + to V" (lưu ý bỏ tân ngữ "it" ở cuối vì đã có chủ ngữ "The suitcase").` },
+  { id:`wr50`, qtype:`Viết lại · Despite`, q:`Although the traffic was congested, we arrived at school on time. -> Despite _______.`, opts:[`the congested traffic, we arrived at school on time`,`the traffic was congested, we arrived at school on time`,`of the congested traffic, we arrived on time`,`being traffic congested, we arrived on time`], ans:0, exp:`"Although + S + be + adj" -> "Despite + the + adj + N" (không có "of" sau Despite).` }
+];
+
+// ==================== COMPACT 420-WORD VOCAB BANK (70 WORDS / UNIT 1-6) ====================
+const RAW_VOCAB_UNITS = {
+  1: `artisan|/ˌɑːtɪˈzæn/|thợ thủ công|attraction|/əˈtrækʃn/|điểm thu hút|community|/kəˈmjuːnəti/|cộng đồng|craft|/krɑːft/|nghề thủ công|delivery person|/dɪˈlɪvəri ˈpɜːsn/|người giao hàng|electrician|/ɪˌlekˈtrɪʃn/|thợ điện|facilities|/fəˈsɪlətiz/|cơ sở vật chất|firefighter|/ˈfaɪəfaɪtə/|lính cứu hỏa|fragrance|/ˈfreɪɡrəns/|hương thơm|function|/ˈfʌŋkʃn/|chức năng|garbage collector|/ˈɡɑːbɪdʒ kəlektə/|nhân viên vệ sinh|generation|/ˌdʒenəˈreɪʃn/|thế hệ|handicraft|/ˈhændikrɑːft/|sản phẩm thủ công|lantern|/ˈlæntən/|đèn lồng|neighbourhood|/ˈneɪbəhʊd/|khu dân cư|obey|/əˈbeɪ/|tuân thủ|occasion|/əˈkeɪʒn/|dịp|original|/əˈrɪdʒənl/|nguyên bản|pottery|/ˈpɒtəri/|đồ gốm|preserve|/prɪˈzɜːv/|bảo tồn|property|/ˈprɒpəti/|tài sản|speciality food|/ˌspeʃiˈæləti fuːd/|đặc sản|suburb|/ˈsʌbɜːb/|vùng ngoại ô|wrap|/ræp/|gói, bọc|break down|/breɪk daʊn/|hỏng hóc|come back|/kʌm bæk/|trở lại|cut down on|/kʌt daʊn ɒn/|cắt giảm|find out|/faɪnd aʊt/|tìm ra|get on with|/ɡet ɒn wɪð/|hòa thuận với|hand down|/hænd daʊn/|truyền lại|look around|/lʊk əˈraʊnd/|ngắm nghía|pass down|/pɑːs daʊn/|truyền lại|run out of|/rʌn aʊt əv/|cạn kiệt|take care of|/teɪk keər əv/|chăm sóc|remind sb of|/rɪˈmaɪnd/|nhắc nhớ ai về|check-up|/ˈtʃek ʌp/|kiểm tra|equipment|/ɪˈkwɪpmənt/|thiết bị|environment|/ɪnˈvaɪrənmənt/|môi trường|danger|/ˈdeɪndʒə/|sự nguy hiểm|dangerous|/ˈdeɪndʒərəs/|nguy hiểm|tradition|/trəˈdɪʃn/|truyền thống|traditional|/trəˈdɪʃənl/|thuộc truyền thống|artist|/ˈɑːtɪst/|họa sĩ|artistic|/ɑːˈtɪstɪk/|có tính nghệ thuật|prevention|/prɪˈvenʃn/|sự phòng ngừa|shortage|/ˈʃɔːtɪdʒ/|sự thiếu hụt|helpful|/ˈhelpfl/|hữu ích|helper|/ˈhelpə/|người giúp đỡ|local park|/ˈləʊkl pɑːk/|công viên địa phương|police officer|/pəˈliːs ˈɒfɪsə/|công an|souvenir|/ˌsuːvəˈnɪə/|quà lưu niệm|stuff|/stʌf/|đồ đạc|technique|/tekˈniːk/|kỹ thuật|villager|/ˈvɪlɪdʒə/|dân làng|workshop|/ˈwɜːkʃɒp/|xưởng thủ công|museum|/mjuˈziːəm/|bảo tàng|volunteer|/ˌvɒlənˈtɪə/|tình nguyện viên|clean-up|/ˈkliːn ʌp/|dọn dẹp|charity|/ˈtʃærəti/|từ thiện|donate|/dəʊˈneɪt/|quyên góp|resident|/ˈrezɪdənt/|cư dân|cooperative|/kəʊˈɒpərətɪv/|hợp tác|responsibility|/rɪˌspɒnsəˈbɪləti/|trách nhiệm|safety|/ˈseɪfti/|sự an toàn|traffic rule|/ˈtræfɪk ruːl/|luật giao thông|waste|/weɪst/|rác thải|recycle|/ˌriːˈsaɪkl/|tái chế|public service|/ˈpʌblɪk ˈsɜːvɪs/|dịch vụ công|weave|/wiːv/|dệt, đan|carve|/kɑːv/|chạm khắc`,
+  2: `affect|/əˈfekt/|ảnh hưởng|apartment|/əˈpɑːtmənt/|căn hộ|arrange|/əˈreɪndʒ/|sắp xếp|arrival|/əˈraɪvl/|sự đến|attractive|/əˈtræktɪv/|hấp dẫn|authority|/əˈθɔːrəti/|chính quyền|bustling|/ˈbʌslɪŋ/|nhộn nhịp|centre|/ˈsentə/|trung tâm|coastal|/ˈkəʊstl/|ven biển|concrete jungle|/ˌkɒŋkriːt ˈdʒʌŋɡl/|rừng bê tông|congested|/kənˈdʒestɪd/|tắc nghẽn|construction site|/kənˈstrʌkʃn saɪt/|công trường|downtown|/ˌdaʊnˈtaʊn/|trung tâm phố|drawback|/ˈdrɔːbæk/|nhược điểm|dusty|/ˈdʌsti/|bụi bặm|exhaust|/ɪɡˈzɔːst/|khí thải|facility|/fəˈsɪləti/|cơ sở vật chất|flu|/fluː/|bệnh cúm|frequently|/ˈfriːkwəntli/|thường xuyên|get around|/ɡet əˈraʊnd/|đi lại quanh nơi|hygiene|/ˈhaɪdʒiːn/|vệ sinh|immigrant|/ˈɪmɪɡrənt/|người nhập cư|itchy|/ˈɪtʃi/|ngứa|leftover|/ˈleftəʊvə/|thức ăn thừa|liveable|/ˈlɪvəbl/|đáng sống|metro|/ˈmetrəʊ/|tàu điện ngầm|narrow|/ˈnærəʊ/|hẹp|noise pollution|/nɔɪz pəˈluːʃn/|ô nhiễm tiếng ồn|packed|/pækt/|đông nghịt|pedestrian|/pəˈdestriən/|người đi bộ|pricey|/ˈpraɪsi/|đắt đỏ|process|/ˈprəʊses/|xử lý|public amenities|/ˈpʌblɪk əˈmiːnətiz/|tiện ích công cộng|public transport|/ˈpʌblɪk ˈtrænspɔːt/|giao thông công cộng|reliable|/rɪˈlaɪəbl/|đáng tin cậy|rush hour|/ˈrʌʃ aʊə/|giờ cao điểm|sky train|/skaɪ treɪn/|tàu điện trên cao|skyscraper|/ˈskaɪskreɪpə/|nhà chọc trời|traffic jam|/ˈtræfɪk dʒæm/|tắc đường|tram|/træm/|xe điện|underground|/ˌʌndəˈɡraʊnd/|tàu điện ngầm|urban|/ˈɜːbən/|thuộc đô thị|urbanization|/ˌɜːbənaɪˈzeɪʃn/|đô thị hóa|walkable|/ˈwɔːkəbl/|dễ đi bộ|carry out|/ˈkæri aʊt/|tiến hành|come down with|/kʌm daʊn wɪð/|mắc bệnh|hang out with|/hæŋ aʊt wɪð/|đi chơi với|throw away|/θrəʊ əˈweɪ/|vứt bỏ|pick up|/pɪk ʌp/|đón ai đó|drop off|/drɒp ɒf/|thả khách|get stuck|/ɡet stʌk/|bị mắc kẹt|green space|/ɡriːn speɪs/|không gian xanh|infrastructure|/ˈɪnfrəstrʌktʃə/|hạ tầng|council|/ˈkaʊnsl/|hội đồng|entertainment|/ˌentəˈteɪnmənt/|giải trí|crowded|/ˈkraʊdɪd/|đông đúc|peaceful|/ˈpiːsfl/|yên bình|peacefully|/ˈpiːsfəli/|một cách yên bình|official|/əˈfɪʃl/|chính thức|commuter|/kəˈmjuːtə/|người đi làm xa|pavement|/ˈpeɪvmənt/|vỉa hè|crosswalk|/ˈkrɒswɔːk/|vạch qua đường|overpass|/ˈəʊvəpɑːs/|cầu vượt|suburban|/səˈbɜːbən/|thuộc ngoại ô|air quality|/eə ˈkwɒləti/|chất lượng không khí|affordable|/əˈfɔːdəbl/|giá phải chăng|convenient|/kənˈviːniənt/|tiện lợi|modernize|/ˈmɒdənaɪz/|hiện đại hóa|resident|/ˈrezɪdənt/|cư dân|survey|/ˈsɜːveɪ/|cuộc khảo sát`,
+  3: `accomplish|/əˈkʌmplɪʃ/|hoàn thành|additional|/əˈdɪʃənl/|thêm vào|anxiety|/æŋˈzaɪəti/|sự lo âu|anxious|/ˈæŋkʃəs/|lo lắng|appropriate|/əˈprəʊpriət/|phù hợp|assignment|/əˈsaɪnmənt/|bài tập lớn|balance|/ˈbæləns/|sự cân bằng|balanced|/ˈbælənst/|cân bằng|well-balanced|/ˌwel ˈbælənst/|cân đối, lành mạnh|counsellor|/ˈkaʊnsələ/|cố vấn học đường|deadline|/ˈdedlaɪn/|hạn chót|delay|/dɪˈleɪ/|trì hoãn|diet|/ˈdaɪət/|chế độ ăn|distraction|/dɪˈstrækʃn/|sự xao nhãng|distracted|/dɪˈstræktɪd/|bị xao nhãng|due date|/djuː deɪt/|ngày hết hạn|fattening|/ˈfætnɪŋ/|gây béo|manage|/ˈmænɪdʒ/|quản lý|mental|/ˈmentl/|thuộc tinh thần|mentally|/ˈmentəli/|về mặt tinh thần|minimise|/ˈmɪnɪmaɪz/|giảm thiểu|mood|/muːd/|tâm trạng|nutrient|/ˈnjuːtriənt/|chất dinh dưỡng|obesity|/əʊˈbiːsəti/|bệnh béo phì|optimist|/ˈɒptɪmɪst/|người lạc quan|optimistic|/ˌɒptɪˈmɪstɪk/|lạc quan|pessimistic|/ˌpesɪˈmɪstɪk/|bi quan|physical|/ˈfɪzɪkl/|thuộc thể chất|physically|/ˈfɪzɪkli/|về mặt thể chất|praise|/preɪz/|khen ngợi|priority|/praɪˈɒrəti/|sự ưu tiên|prioritize|/praɪˈɒrətaɪz/|ưu tiên|punish|/ˈpʌnɪʃ/|trừng phạt|regularly|/ˈreɡjələli/|thường xuyên|routine|/ruːˈtiːn/|thói quen hàng ngày|schedule|/ˈʃedjuːl/|lịch trình|session|/ˈseʃn/|buổi học/họp|stressed out|/strest aʊt/|bị căng thẳng|stressful|/ˈstresfl/|gây căng thẳng|suffer from|/ˈsʌfə frɒm/|chịu đựng|teenager|/ˈtiːneɪdʒə/|thanh thiếu niên|time management|/taɪm ˈmænɪdʒmənt/|quản lý thời gian|urgent|/ˈɜːdʒənt/|khẩn cấp|avoid|/əˈvɔɪd/|tránh|concentrate|/ˈkɒnsntreɪt/|tập trung|concentration|/ˌkɒnsnˈtreɪʃn/|sự tập trung|exhausted|/ɪɡˈzɔːstɪd/|kiệt sức|fit|/fɪt/|cân đối, khỏe mạnh|healthy|/ˈhelθi/|lành mạnh|junk food|/dʒʌŋk fuːd/|đồ ăn vặt|nap|/næp/|giấc ngủ ngắn|nutrition|/njuːˈtrɪʃn/|dinh dưỡng|overcome|/ˌəʊvəˈkʌm/|vượt qua|practical|/ˈpræktɪkl/|thực tế|pressure|/ˈpreʃə/|áp lực|relax|/rɪˈlæks/|thư giãn|rest|/rest/|nghỉ ngơi|screen time|/skriːn taɪm/|thời gian dùng màn hình|sleepy|/ˈsliːpi/|buồn ngủ|snack|/snæk/|đồ ăn nhẹ|stay up late|/steɪ ʌp leɪt/|thức khuya|sugary|/ˈʃʊɡəri/|chứa nhiều đường|support|/səˈpɔːt/|hỗ trợ|symptom|/ˈsɪmptəm/|triệu chứng|toxin|/ˈtɒksɪn/|độc tố|training|/ˈtreɪnɪŋ/|sự rèn luyện|unhealthy|/ʌnˈhelθi/|không lành mạnh|vitamin|/ˈvɪtəmɪn/|vi-ta-min|workout|/ˈwɜːkaʊt/|buổi tập thể dục`,
+  4: `ancient|/ˈeɪnʃənt/|cổ xưa|anniversary|/ˌænɪˈvɜːsəri/|lễ kỷ niệm|barefoot|/ˈbeəfʊt/|chân trần|basic|/ˈbeɪsɪk/|cơ bản|castle|/ˈkɑːsl/|lâu đài|communal|/ˈkɒmjənl/|chung, công cộng|communal house|/ˈkɒmjənl haʊs/|đình làng|commune|/ˈkɒmjuːn/|xã|complex|/ˈkɒmpleks/|quần thể|contribute|/kənˈtrɪbjuːt/|đóng góp|contribution|/ˌkɒntrɪˈbjuːʃn/|sự đóng góp|custom|/ˈkʌstəm/|phong tục|deep-rooted|/ˌdiːp ˈruːtɪd/|lâu đời|dish|/dɪʃ/|món ăn|dynasty|/ˈdɪnəsti/|triều đại|face to face|/feɪs tə feɪs/|trực tiếp|fish and chips|/fɪʃ ənd tʃɪps/|cá và khoai tây chiên|five-coloured sticky rice|/faɪv ˈkʌləd ˈstɪki raɪs/|xôi ngũ sắc|found|/faʊnd/|thành lập|generation|/ˌdʒenəˈreɪʃn/|thế hệ|heritage|/ˈherɪtɪdʒ/|di sản|historic|/hɪˈstɒrɪk/|có tính lịch sử|historical|/hɪˈstɒrɪkl/|thuộc lịch sử|home life|/həʊm laɪf/|cuộc sống gia đình|ingredient|/ɪnˈɡriːdiənt/|nguyên liệu|legend|/ˈledʒənd/|truyền thuyết|magnificent|/mæɡˈnɪfɪsnt/|tráng lệ|monument|/ˈmɒnjumənt/|tượng đài, di tích|national historic site|/ˈnæʃnəl hɪˈstɒrɪk saɪt/|di tích lịch sử quốc gia|observe|/əbˈzɜːv/|quan sát, tuân theo|occupy|/ˈɒkjupaɪ/|chiếm đóng|occupation|/ˌɒkjuˈpeɪʃn/|nghề nghiệp, sự chiếm đóng|origin|/ˈɒrɪdʒɪn/|nguồn gốc|pagoda|/pəˈɡəʊdə/|chùa|pass down|/pɑːs daʊn/|truyền lại|preserve|/prɪˈzɜːv/|bảo tồn|preservation|/ˌprezəˈveɪʃn/|sự bảo tồn|promote|/prəˈməʊt/|thúc đẩy, quảng bá|promotion|/prəˈməʊʃn/|sự quảng bá|recognise|/ˈrekəɡnaɪz/|công nhận|recognition|/ˌrekəɡˈnɪʃn/|sự công nhận|religion|/rɪˈlɪdʒən/|tôn giáo|religious|/rɪˈlɪdʒəs/|thuộc tôn giáo|remember|/rɪˈmembə/|nhớ|resource|/rɪˈsɔːs/|nguồn lực|ritual|/ˈrɪtʃuəl/|nghi lễ|royal|/ˈrɔɪəl/|thuộc hoàng gia|ruin|/ˈruːɪn/|tàn tích|senior|/ˈsiːniə/|người lớn tuổi|significant|/sɪɡˈnɪfɪkənt/|đáng kể|structure|/ˈstrʌktʃə/|công trình|takeaway|/ˈteɪkəweɪ/|đồ ăn mang đi|temple|/ˈtempl/|đền, miếu|thanks to|/θæŋks tuː/|nhờ có|tradition|/trəˈdɪʃn/|truyền thống|valuable|/ˈvæljuəbl/|có giá trị|value|/ˈvæljuː/|giá trị|worship|/ˈwɜːʃɪp/|thờ cúng|ancestor|/ˈænsestə/|tổ tiên|arch|/ɑːtʃ/|mái vòm|architecture|/ˈɑːkɪtektʃə/|kiến trúc|artifact|/ˈɑːtɪfækt/|hiện vật|bamboo|/ˌbæmˈbuː/|tre|ceremony|/ˈserəməni/|nghi thức|citadel|/ˈsɪtədəl/|thành lũy|folk tale|/fəʊk teɪl/|truyện dân gian|memorial|/məˈmɔːriəl/|đài tưởng niệm|palace|/ˈpæləs/|cung điện|statue|/ˈstætʃuː/|bức tượng`,
+  5: `amazing|/əˈmeɪzɪŋ/|tuyệt vời|army|/ˈɑːmi/|quân đội|attendance|/əˈtendəns/|sự tham dự|boulder|/ˈbəʊldə/|tảng đá lớn|brilliant|/ˈbrɪliənt/|xuất sắc|bully|/ˈbʊli/|bắt nạt|campfire|/ˈkæmpfaɪə/|lửa trại|campus|/ˈkæmpəs/|khuôn viên trường|confident|/ˈkɒnfɪdənt/|tự tin|confidence|/ˈkɒnfɪdəns/|sự tự tin|coral reef|/ˈkɒrəl riːf/|rạn san hô|course|/kɔːs/|khóa học|eco-tour|/ˈiːkəʊ tʊə/|du lịch sinh thái|embarrassing|/ɪmˈbærəsɪŋ/|xấu hổ, ngượng|exhilarating|/ɪɡˈzɪləreɪtɪŋ/|đầy phấn khích|expedition|/ˌekspəˈdɪʃn/|cuộc thám hiểm|experience|/ɪkˈspɪəriəns/|trải nghiệm|explore|/ɪkˈsplɔː/|khám phá|fauna|/ˈfɔːnə/|hệ động vật|flora|/ˈflɔːrə/|hệ thực vật|gong|/ɡɒŋ/|cồng chiêng|helpless|/ˈhelpləs/|bất lực|jeep|/dʒiːp/|xe jeep|jungle|/ˈdʒʌŋɡl/|rừng rậm|lack|/læk/|thiếu|learn by rote|/lɜːn baɪ rəʊt/|học vẹt|memorable|/ˈmemərəbl/|đáng nhớ|memory|/ˈmeməri/|ký ức|native|/ˈneɪtɪv/|bản địa|performance|/pəˈfɔːməns/|buổi biểu diễn|pleasant|/ˈpleznt/|dễ chịu|unpleasant|/ʌnˈpleznt/|khó chịu|ride a horse|/raɪd ə hɔːs/|cưỡi ngựa|sail|/seɪl/|chèo thuyền buồm|seabed|/ˈsiːbiːd/|đáy biển|snorkel|/ˈsnɔːkl/|lặn ống thở|speciality|/ˌspeʃiˈæləti/|đặc sản|stream|/striːm/|dòng suối|take photos|/teɪk ˈfəʊtəʊz/|chụp ảnh|team building|/tiːm ˈbɪldɪŋ/|xây dựng đội nhóm|theme|/θiːm/|chủ đề|thrilling|/ˈθrɪlɪŋ/|ly kỳ, hồi hộp|touching|/ˈtʌtʃɪŋ/|cảm động|tribal dance|/ˈtraɪbl dɑːns/|điệu múa bộ tộc|trip|/trɪp/|chuyến đi|unforgettable|/ˌʌnfəˈɡetəbl/|khó quên|wander|/ˈwɒndə/|đi dạo, lang thang|wonder|/ˈwʌndə/|thắc mắc, kỳ quan|waterfall|/ˈwɔːtəfɔːl/|thác nước|wildlife|/ˈwaɪldlaɪf/|động vật hoang dã|zip-line|/ˈzɪp laɪn/|đu dây|achieve|/əˈtʃiːv/|đạt được|achievement|/əˈtʃiːvmənt/|thành tựu|admire|/ədˈmaɪə/|ngưỡng mộ|adventure|/ədˈventʃə/|phiêu lưu|attend|/əˈtend/|tham dự|awareness|/əˈweənəs/|nhận thức|backpack|/ˈbækpæk/|ba lô|challenge|/ˈtʃælɪndʒ/|thử thách|climb|/klaɪm/|leo trèo|conflict|/ˈkɒnflɪkt/|xung đột|contestant|/kənˈtestənt/|thí sinh|courage|/ˈkʌrɪdʒ/|lòng dũng cảm|discover|/dɪˈskʌvə/|khám phá|gossip|/ˈɡɒsɪp/|tin đồn|impress|/ɪmˈpres/|gây ấn tượng|journal|/ˈdʒɜːnl/|nhật ký|peer pressure|/pɪə ˈpreʃə/|áp lực đồng trang lứa|scholarship|/ˈskɒləʃɪp/|học bổng|tent|/tent/|lều trại`,
